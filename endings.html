@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="preload" as="fetch" crossorigin href="assets/sound-8b63f4f66d04.bin">
 <link rel="preload" as="fetch" crossorigin href="assets/layers-5a59ab419f6e.json">
-<script id="runtime" defer src="assets/endings-1177e141d132.js"></script>
+<script id="runtime" defer src="assets/endings-6959f6b65867.js"></script>
 <link rel="preload" as="image" href="assets/logoSmall-b1ab918fc6a3.webp">
 <link rel="preload" as="image" href="assets/cave-73cb1b435d1f.webp">
 <link rel="preload" as="image" href="assets/ore-11fa0c413ae1.webp">
@@ -542,6 +542,14 @@ html[lang=en] #chapters button{
 @media(max-width:464px) and (max-height:415px){
   #tutorialTitle small{display:block;margin-top:2px}
 }
+/* The top line is the current speed, the smaller line is the tap action. */
+#game .push.boost .cap strong{font:400 .254em/1 Transit,sans-serif;letter-spacing:.012em;white-space:nowrap}
+#game .push.speed .cap span{font-size:max(10px,.158em);letter-spacing:.042em}
+#game .brake.caught span{font:400 .156em/1 Transit,sans-serif;letter-spacing:.008em;padding-bottom:.45em}
+#guide p,#guide .table span,#statement #oreOnly,#form .note{text-wrap:pretty}
+#guide .distance{white-space:nowrap}
+#guide #playIntro b{white-space:nowrap}
+#statement #gradeName{text-wrap:balance;text-align:center}
 /* The language switch shares the ready screen with the demo controls.
    It never overlays the reels, an active dive or the results. */
 #language{color:#e4f6ff;min-width:44px;height:clamp(44px,5.85vh,66px);padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;text-decoration:none;font:800 14px/1.15 system-ui,sans-serif;white-space:nowrap}
@@ -670,6 +678,9 @@ html[lang=en] #chapters button{
 #tutorial h3 span{flex-shrink:0}
 #tutorial li p{line-break:strict;text-wrap:pretty}
 #tutorial .rankHints b{white-space:nowrap}
+#tutorial .keep{white-space:nowrap}
+html:lang(en) #tutorial .rankHints b{font:400 clamp(13px,3.65vw,17px)/1.1 Transit,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+html:lang(en) #tutorial .powerOut{text-wrap:balance}
 @media(max-width:355px),(max-height:610px) and (max-width:464px){
   #tutorial{--brief-art:57px}
   #tutorial .briefBody{padding-inline:6px}
@@ -696,6 +707,7 @@ html[lang=en] #chapters button{
   #tutorial p{font-size:11.5px;line-height:1.24}
   #tutorial h3,:lang(en) #tutorial h3{font-size:clamp(13px,2.6vw,15px);gap:4px}
   #tutorial .briefArt{width:32px}
+  html:lang(en) #tutorial .rankHints b{font-size:12px}
 }
 @media(max-height:560px) and (min-width:465px) and (max-width:520px){
   #tutorial h3 span{display:none}
@@ -727,6 +739,42 @@ html[lang=en] #chapters button{
   #tutorial .rankHints{margin-top:2px}
   #tutorial .rankHints b{padding-block:0}
   #tutorial .shortDigs{display:inline;color:#ffda82;font-weight:bold}
+  html:lang(en) #tutorial .rebootHint{display:none}
+  html:lang(en) #tutorial li{padding-block:2px}
+  html:lang(en) #tutorial .rankHints b{font-size:12px}
+  html:lang(en) #tutorial footer{padding-block:4px 1px}
+}
+/* Keep the two prize labels together and the power hint clear of the focus ring. */
+html:lang(en) #tutorial .powerOut{margin-bottom:4px}
+html:lang(en) #tutorial .rankHints{flex-wrap:nowrap}
+html:lang(en) #tutorial .rankHints b{letter-spacing:0}
+@media(max-height:560px) and (min-width:465px){
+  html:lang(en) #tutorial .briefBody{padding-inline:5px}
+  html:lang(en) #tutorial li>div:last-child{width:100%;min-width:0}
+  html:lang(en) #tutorial .rankHints b{font-size:clamp(11px,1.9vw,16px);padding:2px}
+  html:lang(en) #tutorial .powerOut{margin:4px auto}
+  html:lang(en) #tutorial h3{font-size:clamp(13px,2.48vw,22px)}
+  html:lang(en) #tutorial .briefArt{width:clamp(32px,calc(38vh - 92px),64px)}
+}
+@media(max-height:380px) and (min-width:465px){
+  html:lang(en) #tutorial li{padding:3px 4px 4px;gap:2px}
+  html:lang(en) #tutorial p{font-size:clamp(11.5px,1.55vw,13px);line-height:1.25}
+  html:lang(en) #tutorial footer{padding-block:6px 3px}
+}
+@media(max-height:560px) and (min-width:465px) and (max-width:620px){
+  html:lang(en) #tutorial ol{grid-template-columns:.92fr 1fr 1.18fr}
+  html:lang(en) #tutorial .rankHints{gap:2px}
+  html:lang(en) #tutorial .rankHints b{font-size:11px}
+}
+@media(max-height:415px) and (max-width:464px){
+  html:lang(en) #tutorial .powerOut{margin:2px auto 4px}
+  html:lang(en) #tutorial .rankHints b{padding-block:0}
+  html:lang(en) #tutorial footer{padding-block:6px 1px}
+}
+@media(max-width:355px) and (min-height:511px) and (max-height:600px){
+  html:lang(en) #tutorial .briefLogo{width:76px}
+  html:lang(en) #tutorial li{padding-block:4px}
+  html:lang(en) #tutorial .powerOut{font-size:11.5px}
 }
 </style>
 </head>
@@ -777,7 +825,7 @@ html[lang=en] #chapters button{
   <path d="M2 12h20" />
 </svg>
 <span lang="ja">日本語</span></a>
-      <button aria-label="Skip" id="skip" class="small bevel" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+      <button aria-label="Skip to results" id="skip" class="small bevel" hidden><!-- @license lucide-static v1.94.0 - ISC -->
 <svg aria-hidden="true" focusable="false"
   class="lucide lucide-skip-forward"
   xmlns="http://www.w3.org/2000/svg"
@@ -977,14 +1025,14 @@ Replay</button><!--demo-close-->
       <div class="ribbon"><i id="miniChest"></i><strong id="gradeName"></strong></div>
       <img id="prizePhoto" hidden alt="Prize image">
       <p id="prizeName" hidden></p>
-      <p id="oreOnly" hidden>The chest was out of reach. You kept everything you mined.</p>
+      <p id="oreOnly" hidden>One row short of the chest. You kept all your mining points.</p>
       <dl class="numbers">
         <div><dt>Ore collected</dt><dd id="oreTotal"></dd></div>
         <div><dt>Mining points</dt><dd id="beforeBonus"></dd></div>
         <div id="extraRow"><dt id="extraName">Chest bonus</dt><dd id="extra"></dd></div>
         <div><dt>Total points</dt><dd id="afterBonus"></dd></div>
       </dl>
-      <!--demo-open--><p class="demoNotice">Demo only. No real prizes or points.</p><!--demo-close-->
+      <!--demo-open--><p class="demoNotice">Demo only. No real prizes are awarded.</p><!--demo-close-->
       <button type="button" class="bevel next close ok">Back to Results</button>
     </div>
   </dialog>
@@ -1091,21 +1139,22 @@ Effects</label>
         </section>
         <p class="note" id="mutedNotice" hidden>Sound is off. Tap the speaker in the top right to unmute.</p>
       </div>
-      <p id="playIntro">Choose an ending above to start at 9,000 m. Switch endings at any time.</p>
+      <p id="playIntro">Tap PUSH once to start. Once the chests are in place, Pico picks a path and digs automatically. Each dig takes you 500&nbsp;m deeper. You start with <b>16 digs</b> and need <b>4 more</b> to get through <b>20 rows</b>.</p>
       <div class="table">
-        <div><i class="pickup coin"></i><span><b>Coins &amp; gems</b>A + shows what you just earned. Your mining points add up at the top left.</span></div>
-        <div><i class="pickup tnt"></i><span><b>Dynamite</b>Blasts nearby rocks.</span></div>
-        <div><i class="pickup rocket"></i><span><b>Rocket</b>Collects ore across a whole row.</span></div>
-        <div><i class="pickup cell"></i><span><b>Battery</b>Adds digs. During Drill Rush, Pico digs extra rows without using any power.</span></div>
+        <div><i class="pickup coin"></i><span><b>Coins &amp; gems</b>“+65” means you earned 65&nbsp;points. Your total is in the top left.</span></div>
+        <div><i class="pickup cell"></i><span><b>Batteries &amp; Drill Rush</b>Each battery adds 1 or 2 digs. Drill Rush clears 3 rows without using any power.</span></div>
+        <div><i class="pickup tnt"></i><span><b>Dynamite</b>Blasts nearby rocks and collects the loot.</span></div>
+        <div><i class="pickup rocket"></i><span><b>Rocket</b>Collects coins and gems across an entire row.</span></div>
       </div>
-      <p><b>Out of power with one layer left?</b> Watch Pico’s lamp. If it lights up, Pico can reboot for one last dig. If it stays dark, you still keep everything you mined.</p>
-      <p><b>The reels stop automatically.</b> To stop them yourself, tap STOP in any order or press 1, 2 and 3. Matching symbols power up your next dig.</p>
-      <p><b>At 10,000 m (6.2 miles), the chest directly below Pico opens.</b> Silver is 4th, green is 3rd, red is 2nd and gold is 1st. A gold chest can upgrade to PREMIUM. A multiplier or bonus can increase your mining points.</p>
-      <p><b>Hear a bell?</b> Check the crystal under the logo. Its color hints at the chest’s rank. Some dives give no hint.</p>
-      <div class="predict" role="group" aria-label="Crystal colors and chest ranks"><b>Green<span>3rd or better</span></b><b>Red<span>2nd or better</span></b><b>Gold<span>1st</span></b><b>Rainbow<span>1st PREMIUM</span></b></div>
-      <p><b>Mystery Mode</b> hides the hints and chest colors. The counter shows ore until you open the chest or the dive ends. Then you’ll see your points.</p>
-      <p><b>Press PUSH again</b> to open the chest, or wait for it to open automatically. BOOST speeds up the dive to 1.8×. Normal speed returns when the battery runs out. Tap Skip to go straight to the result.</p>
-      <p class="note">The rank and total are set before the dive. Your timing won’t change them. The total includes your mining points.</p>
+      <p><b>Out of power with one row left?</b> Watch Pico’s lamp. If it lights up, Pico gets one last dig. If it stays dark, you miss the chest but keep your mining points.</p>
+      <p><b>The reels stop on their own.</b> To stop them early, tap STOP in any order or use the 1, 2 and 3 keys. The matching symbols show which power-up comes next. Timing won’t change your prize or score.</p>
+      <p><b>Which chest opens?</b> At <span class="distance">10,000 m (6.2 miles)</span>, the chest under Pico opens automatically. Tap PUSH to open it early. The chest can multiply your mining points or add a bonus.</p>
+      <p><b>Chest colors</b> show the prize tier. Silver is 4th prize, green is 3rd, red is 2nd and gold is 1st. A gold chest can upgrade to Premium.</p>
+      <p><b>Hear a bell?</b> The crystals under the logo hint at your prize tier. You won’t get a hint on every dive.</p>
+      <div class="predict" role="group" aria-label="Crystal colors and prize tiers"><b>Green<span>3rd or better</span></b><b>Red<span>2nd or better</span></b><b>Gold<span>1st</span></b><b>Rainbow<span>Premium</span></b></div>
+      <p><b>Mystery Mode</b> hides the hints, chest colors and score. The counter shows how much ore you’ve collected instead.</p>
+      <p><b>Tap BOOST</b> to play at 1.8× speed. Tap again to slow down. Running out of power also resets the speed. Tap Skip to go straight to the results.</p>
+      <p class="note">This is a demo. Your prize tier and total score are set before each dive. There are no real prizes.</p>
       <label class="check"><input type="checkbox" id="reduce">Reduce flashes and screen shake</label>
       <button class="bevel next close ok">Back to Game</button>
     </div>
@@ -1134,14 +1183,14 @@ Effects</label>
 </button>
       </header>
       <div id="options">
-        <p class="note">Set the final point total for this demo. No draw or real prizes.</p>
-        <fieldset aria-describedby="rankHint"><legend>Prize rank</legend><div id="grades"></div></fieldset>
+        <p class="note">Choose a prize tier and final score for this dive. No real prizes are awarded.</p>
+        <fieldset aria-describedby="rankHint"><legend>Prize tier</legend><div id="grades"></div></fieldset>
         <div class="fields">
           <label>Total points<input name="points" required type="text" inputmode="numeric" pattern="[0-9]{1,8}" aria-describedby="error" autocomplete="off"></label>
-          <label>Dive sequence<select name="route" aria-describedby="rankHint"></select></label>
+          <label>Dive type<select name="route" aria-describedby="rankHint"></select></label>
         </div>
-        <label class="check seal-option"><input type="checkbox" name="drums"><span><b>Triple Reels</b>Stop three spinning reels during your dive.</span></label>
-        <label class="check seal-option"><input type="checkbox" name="sealed"><span><b>Mystery Mode</b>Hide chest colors and points until the reveal.</span></label>
+        <label class="check seal-option"><input type="checkbox" name="drums"><span><b>Triple Reels</b>Tap STOP or let the reels stop automatically.</span></label>
+        <label class="check seal-option"><input type="checkbox" name="sealed"><span><b>Mystery Mode</b>Hide chest colors, hints and points until the end.</span></label>
         <label>Prize name <span>Optional</span><input type="text" name="prize" placeholder="e.g. Limited Edition Card Set" maxlength="60" autocomplete="off"></label>
         <div class="fields media-fields">
           <label>Prize image <span>Optional</span><span class="choose-image"><!-- @license lucide-static v1.94.0 - ISC -->
@@ -1164,7 +1213,7 @@ Effects</label>
   <circle cx="9" cy="9" r="2" />
 </svg>
 <span id="fileLabel">Choose Image</span><input type="file" id="picture" accept="image/jpeg,image/png,image/webp"></span></label>
-          <label>Seed <span>Repeat a route</span><span class="seedrow"><input type="text" inputmode="numeric" required name="seed" pattern="[0-9]{1,10}" aria-describedby="error" autocomplete="off"><button type="button" id="reroll" class="icon bevel" aria-label="Roll a new seed"><!-- @license lucide-static v1.94.0 - ISC -->
+          <label>Seed <span>Replay a route</span><span class="seedrow"><input type="text" inputmode="numeric" required name="seed" pattern="[0-9]{1,10}" aria-describedby="error" autocomplete="off"><button type="button" id="reroll" class="icon bevel" aria-label="Generate a new seed"><!-- @license lucide-static v1.94.0 - ISC -->
 <svg aria-hidden="true" focusable="false"
   class="lucide lucide-dices"
   xmlns="http://www.w3.org/2000/svg"
@@ -1191,7 +1240,7 @@ Effects</label>
       <footer>
         <div id="rankHint" role="status"></div>
         <div id="error" role="alert"></div>
-        <button class="bevel next ok" type="submit" id="save">Set Up Dive</button>
+        <button class="bevel next ok" type="submit" id="save">Apply Settings</button>
       </footer>
     </form>
   </dialog>
