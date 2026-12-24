@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="preload" as="fetch" crossorigin href="assets/sound-01c048925e2f.bin">
 <link rel="preload" as="fetch" crossorigin href="assets/layers-bd9c86054a77.bin">
-<script id="runtime" defer src="assets/endings-887fbc098732.js"></script>
+<script id="runtime" defer src="assets/endings-e0724a314933.js"></script>
 <link rel="preload" as="image" href="assets/logoSmall-b1ab918fc6a3.webp">
 <link rel="preload" as="image" href="assets/cave-73cb1b435d1f.webp">
 <link rel="preload" as="image" href="assets/ore-11fa0c413ae1.webp">
@@ -255,6 +255,8 @@ dialog:modal{
 }
 @media(max-height:465px) and (min-width:500px){
   #form .note{margin-block:4px}
+  #form footer:has(#error:not(:empty)) #rankHint{display:none}
+  #options{scroll-padding-block:6px;padding-bottom:7px}
   #form legend{margin-bottom:3px}
   #form fieldset{margin-bottom:0}
   #form .fields{margin-top:5px}
@@ -383,7 +385,7 @@ dialog:modal{
  #statement .content{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:13px;align-items:center;padding:14px 16px 16px;font-size:14px}
  #statement .close.icon{top:11px;right:13px}
  #statement h2{font-size:21px;line-height:1.7;margin:0 0 7px}
- #statement :is(h2,.ribbon,.numbers,.demoNotice,.ok){grid-column:1/-1}
+ #statement :is(h2,.ribbon,#oreOnly,.numbers,.demoNotice,.ok){grid-column:1/-1}
  #statement .ribbon{margin:0 0 9px}
  #statement #miniChest{width:clamp(49px,9vh,63px)}
  #statement #prizePhoto{grid-column:1;grid-row:3;margin:6px auto 8px;max-height:clamp(85px,calc(37vh - 113px),159px);max-width:min(29vw,142px)}
@@ -397,7 +399,7 @@ dialog:modal{
 }
 @media(min-height:541px) and (max-height:600px) and (max-width:360px){
  #statement #prizeName{font-size:13px;line-height:1.4}
- #statement #prizePhoto{max-width:24vw}
+ #statement #prizePhoto{max-width:23vw}
  #statement .numbers{margin-top:4px}
 }
 @media(min-height:800px){
@@ -503,7 +505,6 @@ dialog:modal{
 #statement .numbers dd{white-space:nowrap}
 #statement .numbers dt{min-width:0;line-height:1.17}
 #statement .demoNotice{font:550 12px/1.35 system-ui,sans-serif}
-#statement #oreOnly{grid-column:1/-1}
 #load p{margin-inline:12px;letter-spacing:.03em}
 #buffering{font:700 14px/1.3 system-ui,sans-serif}
 html[lang=en] #chapters button{
@@ -1139,21 +1140,16 @@ Effects</label>
         </section>
         <p class="note" id="mutedNotice" hidden>Sound is off. Tap the speaker in the top right to unmute.</p>
       </div>
-      <p id="playIntro">Tap PUSH once to start. Once the chests are in place, Pico picks a path and digs automatically. Each dig takes you 500&nbsp;m deeper. You start with <b>16 digs</b> and need <b>4 more</b> to get through <b>20 rows</b>.</p>
+
+      <p id="playIntro">Choose an ending above to start at <b>9,000 m</b> with two rows left. You can switch endings at any time.</p>
       <div class="table">
-        <div><i class="pickup coin"></i><span><b>Coins &amp; gems</b>“+65” means you earned 65&nbsp;points. Your total is in the top left.</span></div>
-        <div><i class="pickup cell"></i><span><b>Batteries &amp; Drill Rush</b>Each battery adds 1 or 2 digs. Drill Rush clears 3 rows without using any power.</span></div>
-        <div><i class="pickup tnt"></i><span><b>Dynamite</b>Blasts nearby rocks and collects the loot.</span></div>
-        <div><i class="pickup rocket"></i><span><b>Rocket</b>Collects coins and gems across an entire row.</span></div>
+        <div><span><b>Clean Finish</b>Pico reaches the chest without running out of power.</span></div>
+        <div><span><b>No Reboot</b>Pico stops one row short. You keep all your mining points.</span></div>
+        <div><span><b>Reboot</b>The lamp lights up and Pico gets one last dig.</span></div>
+        <div><span><b>Comeback</b>Watch for the lamp to flicker back on after the blackout.</span></div>
       </div>
-      <p><b>Out of power with one row left?</b> Watch Pico’s lamp. If it lights up, Pico gets one last dig. If it stays dark, you miss the chest but keep your mining points.</p>
-      <p><b>The reels stop on their own.</b> To stop them early, tap STOP in any order or use the 1, 2 and 3 keys. The matching symbols show which power-up comes next. Timing won’t change your prize or score.</p>
-      <p><b>Which chest opens?</b> At <span class="distance">10,000 m (6.2 miles)</span>, the chest under Pico opens automatically. Tap PUSH to open it early. The chest can multiply your mining points or add a bonus.</p>
-      <p><b>Chest colors</b> show the prize tier. Silver is 4th prize, green is 3rd, red is 2nd and gold is 1st. A gold chest can upgrade to Premium.</p>
-      <p><b>Hear a bell?</b> The crystals under the logo hint at your prize tier. You won’t get a hint on every dive.</p>
-      <div class="predict" role="group" aria-label="Crystal colors and prize tiers"><b>Green<span>3rd or better</span></b><b>Red<span>2nd or better</span></b><b>Gold<span>1st</span></b><b>Rainbow<span>Premium</span></b></div>
-      <p><b>Mystery Mode</b> hides the hints, chest colors and score. The counter shows how much ore you’ve collected instead.</p>
-      <p><b>Tap BOOST</b> to play at 1.8× speed. Tap again to slow down. Running out of power also resets the speed. Tap Skip to go straight to the results.</p>
+      <p>At <span class="distance">10,000 m (6.2 miles)</span>, the chest opens automatically. Tap <b>PUSH</b> to open it sooner or <b>Skip</b> to see the result.</p>
+
       <p class="note">This is a demo. Your prize tier and total score are set before each dive. There are no real prizes.</p>
       <label class="check"><input type="checkbox" id="reduce">Reduce flashes and screen shake</label>
       <button class="bevel next close ok">Back to Game</button>
@@ -1264,11 +1260,18 @@ Effects</label>
     retry.onclick=()=>location.reload();
   }
   const timer=setTimeout(()=>show('Loading is taking longer than usual.'),12000);
-  runtime.addEventListener('load',()=>clearTimeout(timer),{once:true});
-  runtime.addEventListener('error',()=>{
+  // A 200 response can contain an empty or truncated script. Only the
+  // game itself can confirm its own startup watchdog is running.
+  function received(){
+    clearTimeout(timer);
+    if(runtime.dataset.started!=='yes')failed();
+  }
+  function failed(){
     clearTimeout(timer);
     show('Loading failed. Please try again.');
-  },{once:true});
+  }
+  runtime.addEventListener('load',received,{once:true});
+  runtime.addEventListener('error',failed,{once:true});
 })();
 </script></body>
 <!--

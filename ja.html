@@ -34,14 +34,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="preload" as="fetch" crossorigin href="assets/sound-01c048925e2f.bin">
 <link rel="preload" as="fetch" crossorigin href="assets/layers-bd9c86054a77.bin">
-<script id="runtime" defer src="assets/index-895bfa54128f.js"></script>
+<script id="runtime" defer src="assets/index-b9fb23b3f265.js"></script>
 <link rel="preload" as="image" href="assets/logoSmall-b1ab918fc6a3.webp">
 <link rel="preload" as="image" href="assets/cave-73cb1b435d1f.webp">
 <link rel="preload" as="image" href="assets/ore-11fa0c413ae1.webp">
 <link rel="preload" as="image" href="assets/pico-00d0ee1ca10f.webp">
 <link rel="preload" as="image" href="assets/loot-42a8bcb491e5.webp">
 <link rel="preload" as="image" href="assets/buttons-88e7fc64b3ca.webp">
-<style>@font-face{font-family:MineJP;font-display:swap;src:url(assets/MineJP-10b3000f5d11.woff2) format("woff2")}@font-face{font-family:Transit;font-display:swap;src:url(assets/Transit-aa01966de3f6.woff2) format("woff2")}@font-face{font-family:Display;font-display:swap;src:url(assets/Display-5694bbd4ff3f.woff2) format("woff2")}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<style>@font-face{font-family:MineJP;font-display:swap;src:url(assets/MineJP-1f5845f10b8b.woff2) format("woff2")}@font-face{font-family:Transit;font-display:swap;src:url(assets/Transit-aa01966de3f6.woff2) format("woff2")}@font-face{font-family:Display;font-display:swap;src:url(assets/Display-b5d8e6595935.woff2) format("woff2")}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color:#fff;background:#030918;font:700 16px/1.6 "Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%;--gold:linear-gradient(#fff5c3,#ffc851 16%,#ffa522 29%,#ad4b0a 49%,#f88b18 68%,#ffe286 90%,#a14c0b);--deep:linear-gradient(#28445a,#081731 70%,#123d59)}
 body,html,#game,#stage,#world,#scene,#load,#lights,#world img{width:100%;height:100%;margin:0;overflow:hidden}
 body{user-select:none;-webkit-user-select:none;overscroll-behavior:none}
@@ -255,6 +255,8 @@ dialog:modal{
 }
 @media(max-height:465px) and (min-width:500px){
   #form .note{margin-block:4px}
+  #form footer:has(#error:not(:empty)) #rankHint{display:none}
+  #options{scroll-padding-block:6px;padding-bottom:7px}
   #form legend{margin-bottom:3px}
   #form fieldset{margin-bottom:0}
   #form .fields{margin-top:5px}
@@ -383,7 +385,7 @@ dialog:modal{
  #statement .content{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:13px;align-items:center;padding:14px 16px 16px;font-size:14px}
  #statement .close.icon{top:11px;right:13px}
  #statement h2{font-size:21px;line-height:1.7;margin:0 0 7px}
- #statement :is(h2,.ribbon,.numbers,.demoNotice,.ok){grid-column:1/-1}
+ #statement :is(h2,.ribbon,#oreOnly,.numbers,.demoNotice,.ok){grid-column:1/-1}
  #statement .ribbon{margin:0 0 9px}
  #statement #miniChest{width:clamp(49px,9vh,63px)}
  #statement #prizePhoto{grid-column:1;grid-row:3;margin:6px auto 8px;max-height:clamp(85px,calc(37vh - 113px),159px);max-width:min(29vw,142px)}
@@ -397,7 +399,7 @@ dialog:modal{
 }
 @media(min-height:541px) and (max-height:600px) and (max-width:360px){
  #statement #prizeName{font-size:13px;line-height:1.4}
- #statement #prizePhoto{max-width:24vw}
+ #statement #prizePhoto{max-width:23vw}
  #statement .numbers{margin-top:4px}
 }
 @media(min-height:800px){
@@ -1104,6 +1106,7 @@ BGM</label>
         </section>
         <p class="note" id="mutedNotice" hidden>消音中です。右上のスピーカーで音を戻せます。</p>
       </div>
+
       <p id="playIntro">PUSHを1回押すと、宝箱の位置が決まります。あとはピコが道を選び、自動で掘り進みます。</p>
       <p><b>目標は地下<span class="unit">10,000m</span>の宝箱！</b><br>1回で1段（<span class="unit">500m</span>）進みます。全20段に対し、最初に掘れるのは16回。残り4段を進むカギは電池と連続貫通です。</p>
       <div class="table">
@@ -1120,6 +1123,7 @@ BGM</label>
       <div class="predict" aria-label="結晶の色と等級"><b>緑<span>3等以上</span></b><b>赤<span>2等以上</span></b><b>金<span>1等</span></b><b>虹<span>1等 PREMIUM</span></b></div>
       <p><b>封印モード</b><br>結晶のヒントと宝箱の色が隠れます。採掘中はポイントの代わりに集めた鉱石の数が表示されます。</p>
       <p><b>再生速度とスキップ</b><br>BOOSTを押すと1.8倍速になり、もう一度押すと等速に戻ります。電池が切れたときも等速に戻ります。スキップするとすぐに結果を確認できます。</p>
+
       <p class="note">等級と合計ポイントは採掘開始前に決まっています。どのボタンをいつ押しても結果は変わりません。</p>
       <label class="check"><input type="checkbox" id="reduce">画面の揺れと光の演出を抑える</label>
       <button class="bevel next close ok">ゲームに戻る</button>
@@ -1230,11 +1234,18 @@ BGM</label>
     retry.onclick=()=>location.reload();
   }
   const timer=setTimeout(()=>show('読み込みに時間がかかっています'),12000);
-  runtime.addEventListener('load',()=>clearTimeout(timer),{once:true});
-  runtime.addEventListener('error',()=>{
+  // A 200 response can contain an empty or truncated script. Only the
+  // game itself can confirm its own startup watchdog is running.
+  function received(){
+    clearTimeout(timer);
+    if(runtime.dataset.started!=='yes')failed();
+  }
+  function failed(){
     clearTimeout(timer);
     show('読み込みに失敗しました');
-  },{once:true});
+  }
+  runtime.addEventListener('load',received,{once:true});
+  runtime.addEventListener('error',failed,{once:true});
 })();
 </script></body>
 <!--
