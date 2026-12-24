@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="preload" as="fetch" crossorigin href="assets/sound-8b63f4f66d04.bin">
 <link rel="preload" as="fetch" crossorigin href="assets/layers-5a59ab419f6e.json">
-<script id="runtime" defer src="assets/index-74e76fa6cdc3.js"></script>
+<script id="runtime" defer src="assets/index-4737d6c6f80f.js"></script>
 <link rel="preload" as="image" href="assets/logoSmall-b1ab918fc6a3.webp">
 <link rel="preload" as="image" href="assets/cave-73cb1b435d1f.webp">
 <link rel="preload" as="image" href="assets/ore-11fa0c413ae1.webp">
@@ -526,6 +526,13 @@ html[lang=en] #chapters button{
 }
 @media(max-height:420px){
   #game .cap span{font-size:max(7px,.158em);letter-spacing:.025em}
+}
+#tutorialTitle small{font:700 max(12px,.53em)/1.2 system-ui,sans-serif;text-transform:none;letter-spacing:0;color:#bde5f4;white-space:nowrap}
+@media(max-width:389px) and (min-height:416px){
+  #game #tutorial #tutorialTitle{font-size:7.2vw}
+}
+@media(max-width:464px) and (max-height:415px){
+  #tutorialTitle small{display:block;margin-top:2px}
 }
 /* The language switch shares the ready screen with the demo controls.
    It never overlays the reels, an active dive or the results. */
@@ -1085,7 +1092,7 @@ Effects</label>
       </div>
       <p><b>Out of power with one layer left?</b> Watch Pico’s lamp. If it lights up, Pico can reboot for one last dig. If it stays dark, you still keep everything you mined.</p>
       <p><b>The reels stop automatically.</b> To stop them yourself, tap STOP in any order or press 1, 2 and 3. Matching symbols power up your next dig.</p>
-      <p><b>At 10,000 m, the chest directly below Pico opens.</b> Silver is 4th, green is 3rd, red is 2nd and gold is 1st. A gold chest can upgrade to PREMIUM. A multiplier or bonus can increase your mining points.</p>
+      <p><b>At 10,000 m (6.2 miles), the chest directly below Pico opens.</b> Silver is 4th, green is 3rd, red is 2nd and gold is 1st. A gold chest can upgrade to PREMIUM. A multiplier or bonus can increase your mining points.</p>
       <p><b>Hear a bell?</b> Check the crystal under the logo. Its color hints at the chest’s rank. Some dives give no hint.</p>
       <div class="predict" role="group" aria-label="Crystal colors and chest ranks"><b>Green<span>3rd or better</span></b><b>Red<span>2nd or better</span></b><b>Gold<span>1st</span></b><b>Rainbow<span>1st PREMIUM</span></b></div>
       <p><b>Mystery Mode</b> hides the hints and chest colors. The counter shows ore until you open the chest or the dive ends. Then you’ll see your points.</p>
