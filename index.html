@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061126">
+<meta name="color-scheme" content="dark">
+<title>GOLD DIVE</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="三連ドラムを止めて、ピコと地下200mの宝箱を目指そう。金脈、連続爆破、逆転復活を自由に試せる採掘ゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="GOLD DIVE">
+<meta property="og:title" content="GOLD DIVE｜地下200mの宝箱へ">
+<meta property="og:description" content="三連ドラムを止めて、ピコと地下200mの宝箱を目指そう。金脈、連続爆破、逆転復活を自由に試せる採掘ゲーム。">
+<meta property="og:url" content="https://tomohiro1201-jpg.github.io/gold-dive/">
+<meta property="og:image" content="https://tomohiro1201-jpg.github.io/gold-dive/gold-dive.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GOLD DIVE。青い結晶の鉱山でピコが虹色の宝箱を発見。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GOLD DIVE｜地下200mの宝箱へ">
+<meta name="twitter:description" content="三連ドラムを止めて、ピコと地下200mの宝箱を目指そう。金脈、連続爆破、逆転復活を自由に試せる採掘ゲーム。">
+<meta name="twitter:image" content="https://tomohiro1201-jpg.github.io/gold-dive/gold-dive.jpg">
+<meta name="twitter:image:alt" content="GOLD DIVE。青い結晶の鉱山でピコが虹色の宝箱を発見。">
+<link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="preload" as="fetch" crossorigin href="assets/sound-8b63f4f66d04.bin">
+<link rel="preload" as="fetch" crossorigin href="assets/layers-5a59ab419f6e.json">
+<script id="runtime" defer src="assets/index-770b2fd0b1c5.js"></script>
+<link rel="preload" as="image" href="assets/logoSmall-b1ab918fc6a3.webp">
+<link rel="preload" as="image" href="assets/cave-73cb1b435d1f.webp">
+<link rel="preload" as="image" href="assets/ore-11fa0c413ae1.webp">
+<link rel="preload" as="image" href="assets/pico-00d0ee1ca10f.webp">
+<link rel="preload" as="image" href="assets/loot-42a8bcb491e5.webp">
+<link rel="preload" as="image" href="assets/buttons-88e7fc64b3ca.webp">
+<style>@font-face{font-family:MineJP;font-display:swap;src:url(assets/MineJP-dcb1ed536d8e.woff2) format("woff2")}@font-face{font-family:Transit;font-display:swap;src:url(assets/Transit-aa01966de3f6.woff2) format("woff2")}@font-face{font-family:Display;font-display:swap;src:url(assets/Display-c005b7c6d453.woff2) format("woff2")}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color:#fff;background:#030918;font:700 16px/1.6 "Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%;--gold:linear-gradient(#fff5c3,#ffc851 16%,#ffa522 29%,#ad4b0a 49%,#f88b18 68%,#ffe286 90%,#a14c0b);--deep:linear-gradient(#28445a,#081731 70%,#123d59)}
+body,html,#game,#stage,#world,#scene,#load,#lights,#world img{width:100%;height:100%;margin:0;overflow:hidden}
+body{user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#game,#world,#scene,#lights,#load,#world img{position:absolute;inset:0}
+#game{isolation:isolate;background:#061127;touch-action:manipulation}
+#stage{position:relative;overflow:visible}
+#world{pointer-events:none;z-index:-1}
+#world img{object-fit:fill;opacity:0}
+#world #cave{opacity:1}
+#world:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 83% 88% at 50% 36%,transparent 50%,#0008284d 81%,#00071896)}
+#scene{display:block;pointer-events:none}
+button,select,input{font:inherit;color:inherit}
+button{border:none;cursor:pointer;touch-action:manipulation;display:flex;gap:.43em;align-items:center;justify-content:center;appearance:none;background:none;padding:0;line-height:1.24}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #73ecff;outline-offset:4px}
+button[disabled]{filter:grayscale(.65);cursor:default}
+button:not(:disabled):active{transform:translateY(2px) scale(.98)}
+@media (hover:hover){button:not(:disabled):hover{filter:brightness(1.16)}}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#load{display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#113c57,#00091e 78%);z-index:8}
+#load img{width:min(64vw,44vh,480px);display:block;margin:auto}
+#load p{letter-spacing:.1em;color:#ffeca9;font-size:clamp(12px,2.1vw,20px)}
+#load progress{display:block;margin:0 auto;width:min(56vw,345px);max-height:12px;accent-color:#51fbff}
+#retry{margin:auto;min-height:48px;padding:0 25px;border-radius:30px}
+.corner{position:absolute;top:max(1.9%,12px);display:flex;align-items:center;gap:clamp(7px,1vw,16px);z-index:3}
+.corner.left{left:max(1.45%,12px)}
+.corner.right{right:max(1.45%,12px)}
+.bevel{border:1.65px solid transparent;color:#f7edd6;text-shadow:0 1.5px 1px #020813;background:linear-gradient(183deg,#213f51,#0e2334 32%,#091927 57%,#0c2431) padding-box,linear-gradient(160deg,#ffd375 2%,#9b5737 35%,#794623 48%,#ffd573 85%) border-box;box-shadow:inset 0 0 0 2px #010812ba,inset 0 .22em .1em #73939e53,0 0 0 1.5px #07111a,0 3px 0 #030911cc,0 5px 8px #02060959}
+.corner button{min-width:44px;min-height:44px}
+.icon{width:clamp(44px,5.9vh,68px);height:clamp(44px,5.9vh,68px);border-radius:22%}
+.icon svg{width:54%;height:54%;stroke-width:2.6;filter:drop-shadow(0 2px 0 #0008)}
+.small{padding:.24em .99em;border-radius:.657em;height:clamp(40px,5.85vh,66px);font-size:clamp(13px,1.85vh,21px);font-weight:900;white-space:nowrap}
+.small svg,.next svg{width:1.23em;height:1.23em;stroke-width:2.7}
+#sound[aria-pressed=true] svg:nth-of-type(2),#sound[aria-pressed=false] svg:first-of-type,#full[aria-pressed=true] svg:first-of-type,#full:not([aria-pressed=true]) svg:nth-of-type(2){display:none}
+#sound[aria-pressed=false]{color:#c7d5e9}
+/* Brass housing and physical cap are separate renders. Only the cap travels. */
+.push{position:absolute;isolation:isolate;z-index:2;font-size:var(--button-size);outline-offset:0;filter:drop-shadow(0 .054em .025em #000b)}
+.surface,.cap{display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;height:100%;position:relative;background:var(--industrial) 0 0/100% 400% no-repeat}
+.cap{background-position:0 33.333333%;padding:0 0 .068em;transition:transform .085s cubic-bezier(.22,.97,.53,1)}
+.push.speed .cap{background-position:0 66.666667%}
+.push.boost .cap{background-position:0 100%}
+.push:not(:disabled):active{transform:none}
+.push:active .cap,.push.struck .cap{transform:translateY(.053em) scale(.986,.961)}
+.cap strong{font:400 .292em/1 Display,Transit,sans-serif;letter-spacing:.009em;transform:skewX(-9deg) scaleY(1.07);color:#fffeea;text-shadow:0 .036em 0 #b2370b,0 .076em 0 #780806,0 .064em .129em #6b0a00}
+.cap span{font:400 .133em/1.07 MineJP,sans-serif;letter-spacing:.055em;color:#fffde9;text-shadow:0 .07em .132em #831e04;margin-top:.315em}
+.push.speed .cap strong{font-size:.212em;text-shadow:0 .047em 0 #052948,0 .093em .107em #0007}
+.push.speed .cap span{text-shadow:0 .065em .09em #00223b;color:#fff}
+.push.boost .cap strong{font-size:.246em;text-shadow:0 .061em 0 #853106}
+.surface:after{content:"";position:absolute;inset:17% 13% 22%;pointer-events:none;clip-path:polygon(7% 0,93% 0,100% 24%,100% 74%,93% 100%,7% 100%,0 74%,0 24%);background:linear-gradient(115deg,#fff0 38%,#fffd 48%,#fff0 56%) center / 300% 100%;animation:polish 4.9s ease-in infinite}
+@keyframes polish{0%,83%{background-position:100% 50%}100%{background-position:0% 50%}}
+.fuse{display:none}
+.fire .fuse{position:absolute;display:block;left:7%;right:7%;top:104%;color:#ffeab7;letter-spacing:.092em;text-indent:.092em;font:400 max(10px,.118em)/1.25 MineJP, sans-serif;text-shadow:0 1px 2px #000}
+.fire .fuse:before{content:"";height:clamp(3px,.29em,6px);position:absolute;left:7%;right:7%;bottom:calc(100% + .18em);background:linear-gradient(90deg,#ec6811,#ffcc34 calc(var(--remaining) - 3%),#fff09c var(--remaining),#312321 var(--remaining));box-shadow:0 0 0 1px #040811,0 0 4px #e78519a3;transform:skew(-16deg)}
+.push.fire.struck{cursor:default}
+.push.fire{animation:chargeGlow .82s ease-in-out infinite alternate}
+.push.fire .surface:after{animation-duration:1.85s}
+.push.fire.struck{animation:none;filter:brightness(1.208) drop-shadow(0 .017em .055em #ff8a48)}.push.fire.struck .fuse{visibility:hidden}
+@keyframes chargeGlow{0%{filter:drop-shadow(0 .04em .08em #ff79043b)}100%{filter:drop-shadow(0 .04em .15em #ff6d0dbb) brightness(1.115)}}
+#done{position:absolute;bottom:5.2%;left:50%;transform:translateX(-50%);display:flex;gap:clamp(12px,1.7vw,28px);align-items:center;justify-content:center;white-space:nowrap}
+.next{font-family:MineJP,sans-serif;font-weight:400;text-shadow:0 2px 2px #951600;color:white;min-height:clamp(46px,7.3vh,97px);padding:.34em 1.34em;font-size:clamp(16px,2.42vh,31px);border-radius:.68em;background:linear-gradient(178deg,#ffbc51,#fb5413 10%,#ed240d 31%,#bd1009 62%,#ec2706 88%,#ff7708) padding-box,var(--gold) border-box;border-width:3px;box-shadow:inset 0 0 0 1px #ef9b47,inset 0 -.146em 0 #930e04,0 0 0 2px #130d10,0 .19em 0 #442827,0 0 17px #ffa91b47}
+dialog{background:linear-gradient(153deg,#224450,#071926 39%,#0b202e) padding-box,var(--gold) border-box;border:3px solid transparent;border-radius:18px;color:white;width:min(calc(100% - 24px),520px);max-height:calc(100% - 26px);padding:0;box-shadow:0 12px 90px #000,inset 0 0 0 3px #080e18;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+dialog::backdrop{background:#010513cc;backdrop-filter:blur(6px)}
+.content{padding:22px 24px 25px;font-size:15px}
+h2{font:400 25px/1.55 MineJP,sans-serif;letter-spacing:.065em;text-shadow:0 2px 0 #582100;color:#ffe196;margin:0 0 16px}
+dialog .icon{width:40px;height:40px;flex-shrink:0}
+dialog .close.icon{position:absolute;top:18px;right:18px}
+.content p{margin:12px 0}
+#guide .close.icon{width:44px;height:44px}
+.levels{padding:0 10px;background:#041421aa;border:1px solid #47677b;border-radius:11px;box-shadow:inset 0 2px 4px #02081488}
+.levels>div{--tint:#ffcf64;display:grid;align-items:center;grid-template-columns:67px minmax(0,1fr) 39px;gap:7px;min-height:44px}
+@media(max-width:355px){
+  .levels>div{grid-template-columns:41px minmax(0,1fr) 39px}
+  .levels svg{display:none}
+}
+.levels>div+div{--tint:#63e6ff;border-top:1px solid #345366}
+.levels label{display:flex;align-items:center;gap:5px;white-space:nowrap;color:#fff6db}
+.levels svg{width:18px;height:18px;color:var(--tint)}
+.levels span{text-align:right;font:normal 18px/1 Transit,sans-serif;letter-spacing:.03em;color:var(--tint)}
+.levels input{appearance:none;width:100%;min-width:0;height:44px;margin:0;padding:0;border:0;cursor:pointer;touch-action:pan-y;outline-offset:0;border-radius:6px;background:linear-gradient(to right,var(--tint) var(--level),#466174 var(--level)) center / 100% 5px no-repeat}
+.levels input::-webkit-slider-thumb{appearance:none;box-sizing:border-box;width:20px;height:20px;border-radius:50%;border:2px solid #0a1825;background:linear-gradient(#fff,var(--tint));box-shadow:0 0 0 1px var(--tint),0 2px 4px #000}
+.levels input::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border-radius:50%;border:2px solid #0a1825;background:linear-gradient(#fff,var(--tint));box-shadow:0 0 0 1px var(--tint),0 2px 4px #000}
+.listen{border-top:1px solid #345366;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 0}
+.listen strong{font:italic clamp(15px,4.2vw,19px)/1.1 Transit,sans-serif;letter-spacing:.04em;color:#ffdc83;text-shadow:0 2px #60350e}
+#audition{min-height:44px;min-width:88px;gap:6px;border-radius:9px;padding:0 10px;color:#ffe19a;font-size:14px}
+#audition b{color:inherit}
+#audition[aria-pressed=true]{color:#85f2ff}
+#audition svg{display:block;width:14px;height:14px;fill:currentColor}
+#audition[aria-pressed=false] svg+svg,#audition[aria-pressed=true] svg:first-child{display:none}
+.levels #mutedNotice{margin:0 0 8px;color:#ffde9b}
+.note{color:#c8d9ea;font-weight:600;font-size:.9em;line-height:1.67}
+.table{display:grid;gap:6px;margin:17px 0}
+.table div{display:flex;align-items:center;gap:14px;background:#02112d96;box-shadow:inset 0 0 0 1px #2d4a69;border-radius:12px;padding:8px 12px;color:#cedbe9;font-size:.854em}
+.table b{display:block;color:#ffd582;font-size:1.13em;line-height:1.4}
+.pickup{flex:0 0 46px;height:46px;background:var(--pickup) 0% 0% / 300% 200% no-repeat}
+.pickup.tnt{background-position:0% 100%}.pickup.cell{background-position:50% 100%}.pickup.rocket{background-position:100% 100%}
+.check{display:flex;align-items:center;gap:10px;font-size:.94em;line-height:1.6;cursor:pointer;padding:4px 0}
+.check input{width:20px;height:20px;accent-color:#18acb9;cursor:pointer}
+.ok{margin:20px auto 0;font-size:17px;min-height:52px}
+fieldset{min-width:0;padding:0;margin:0 0 12px;border:0}
+label,legend{font-size:14px;color:#ffe4ab;display:block}
+legend{padding:0;margin:0 0 7px}
+label>span{color:#b2c4d9;font-size:12px}
+#grades{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#grades label{cursor:pointer;display:flex;flex-direction:column;text-align:center;position:relative;border:2px solid #39516a;background:#050e20;border-radius:12px;padding:0 2px 7px;font-size:clamp(11px,3vw,14px);line-height:1.4;color:#f9feff}
+#grades input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;border-radius:12px}
+#grades label:has(input:checked){border-color:#ffc83d;background:#432516;box-shadow:0 0 12px #ffb15549}
+#grades label:has(input:focus-visible){outline:2px solid #90f5ff}
+#grades i{display:block;width:100%;aspect-ratio:1;background-size:contain;background-repeat:no-repeat;margin:-8% 0 1px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 10px}
+.fields>*{min-width:0}
+input[type=text],select{display:block;width:100%;border:1px solid #4e6684;background:#020e21;color:white;min-height:43px;border-radius:10px;padding:8px 10px;margin:5px 0 0;font:700 16px/1.35 system-ui,sans-serif;min-width:0;user-select:text;-webkit-user-select:text}
+input[type=file]{cursor:pointer;width:100%;height:100%;position:absolute;inset:0;opacity:0}
+.choose-image{display:flex;align-items:center;justify-content:center;position:relative;gap:6px;min-height:43px;margin-top:5px;border:1px solid #4e6684;border-radius:10px;color:#e4f1ff;background:#132f4b;font-size:14px}
+.choose-image svg{width:18px;height:18px}
+.choose-image:has(:focus-visible){outline:3px solid #73ecff;outline-offset:3px}
+.choose-image:hover{background:#1a4266}
+.media-fields{grid-template-columns:.78fr 1.22fr}
+.media-fields input[type=text]{padding-left:7px;padding-right:6px;font-variant-numeric:tabular-nums}
+@media(max-width:385px){
+  .media-fields{grid-template-columns:.72fr 1.28fr}
+  .media-fields label>span{font-size:11px}
+  .media-fields .choose-image{font-size:12px;gap:4px}
+  .media-fields .choose-image svg{width:15px}
+  .media-fields .seedrow{gap:5px}
+  .media-fields .seedrow .icon{width:36px;height:36px}
+  .media-fields input[type=text]{letter-spacing:-.5px;font-size:15px}
+}
+#attachment{display:flex;align-items:center;gap:10px}
+#preview{width:40px;height:48px;object-fit:contain}
+#clear{font-size:13px;text-decoration:underline}
+.seedrow{display:flex;align-items:center;gap:8px}
+.seedrow .icon{margin-top:3px}
+#error{color:#ffaba3;font-size:clamp(12.5px,3.8vw,14px)}
+@media(max-aspect-ratio:94/100){
+  .corner{top:12px;gap:8px}
+  .corner.left{left:10px}.corner.right{right:10px}
+  #full{display:none}
+  .corner .icon,.corner .small{width:clamp(40px,9vw,64px);height:clamp(40px,9vw,64px)}
+  #setup{font-size:0;padding:0}
+  #setup svg,#skip svg{width:54%;height:54%}
+  #skip{font-size:0;padding:0}
+  .corner.right{flex-direction:column}
+  #done{bottom:5.2%;gap:13px}
+  #done .again{font-size:clamp(12px,3.45vw,20px);padding:0 .86em}
+  #done .next{font-size:clamp(15px,4vw,24px);padding:.41em .92em}
+}
+@media(max-width:480px),(max-height:560px){
+  .content{padding:17px 16px;font-size:14px}h2{font-size:21px}
+  .fields{gap:8px}label,legend,.check{font-size:13px}
+  .table div{padding:5px 8px;gap:8px}
+  .ok{min-height:45px;margin-top:12px}
+  .close.icon{top:12px;right:13px}
+  #grades{gap:3px}
+}
+@media(max-height:520px) and (min-aspect-ratio:94/100){
+  .corner{top:6px;gap:7px}
+  .corner .icon,.corner .small{width:44px;height:44px;font-size:0;padding:0}
+  .corner svg{width:54%;height:54%}
+  #done .next,#done .again{font-size:14px;min-height:34px;height:35px}
+}
+.reduced *{animation:none!important;transition:none!important}
+#lights{mix-blend-mode:screen;pointer-events:none}
+#game{
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
+  padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)
+}
+@supports(height:100dvh){#game{height:100dvh}}
+dialog:modal{
+  inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  max-height:calc(100% - var(--safe-top) - var(--safe-bottom) - 26px);
+  width:min(calc(100% - var(--safe-left) - var(--safe-right) - 24px),520px)
+}
+/* The header and the action occupy their own rows, even on a short screen. */
+#config{overflow:hidden}
+#form{
+  --gutter:clamp(13px,4vw,24px);
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+  max-height:calc(100vh - var(--safe-top) - var(--safe-bottom) - 32px);
+  max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 32px);
+  padding:0
+}
+#form header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:0 4px;padding:12px calc(var(--gutter) - 4px) 8px;
+  border-bottom:1px solid #75bfd241
+}
+#form h2{margin:0}
+#form .close.icon{position:static;width:44px;height:44px}
+#options{
+  overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:12px;scrollbar-width:thin;
+  padding:0 var(--gutter) 12px
+}
+#options .media-fields{margin-bottom:0}
+#grades label:has(:disabled){opacity:.45;filter:grayscale(1)}
+#grades label:has(:disabled),#grades input:disabled{cursor:not-allowed}
+#form footer{
+  margin:0 4px;padding:12px 8px 16px;text-align:center;
+  border-top:1px solid #6f97a4;background:linear-gradient(#28435488,transparent 70%);
+  box-shadow:0 -6px 12px #0003
+}
+#form footer :is(#rankHint,#error):not(:empty){margin:0 0 8px;line-height:1.45}
+#rankHint{font-size:clamp(12px,3.18vw,14px);color:#ffe4ab}
+#form #save{width:min(100%,290px);margin:0 auto;padding-inline:8px;min-height:48px}
+@media(max-height:640px){
+  #form header{padding-block:6px}
+  #form footer{padding-block:9px 12px}
+  #form .note{margin-block:8px}
+  #form .fields{margin-block:9px}
+  #form .seal-option{margin-bottom:9px;padding-block:6px}
+}
+@media(max-height:465px) and (min-width:500px){
+  #form .note{margin-block:4px}
+  #form legend{margin-bottom:3px}
+  #form fieldset{margin-bottom:0}
+  #form .fields{margin-top:5px}
+  #form #grades i{width:min(100%,48px);margin:-4px auto 0}
+  #form #grades label{font-size:13px;padding-bottom:4px}
+}
+#stage{touch-action:manipulation}
+#world img{display:block}
+@media (max-aspect-ratio:94/100){
+  #world img{height:100%;width:100%;object-fit:cover}
+}
+#game[data-scene=box] #push{display:none}
+#game.tight .corner.right{flex-direction:column}
+#game.tight:not([data-scene=box]) .corner.left .small,
+#game[data-mode=playing].tight .corner.left .small{width:auto;display:flex;flex-direction:column;gap:2px;border-radius:18px;padding:6px 8px;font-size:clamp(10px,1.35vh,14px);height:auto}
+#game.tight .corner.left svg{width:1.51em;height:1.51em}
+#game.tight .wide{display:none}
+@media(max-aspect-ratio:94/100){
+  .corner.left .small#setup,.corner.left .small#skip{width:auto;padding:7px 9px;gap:1px;flex-direction:column;border-radius:10px;height:auto;font-size:clamp(11px,2.9vw,15px)}
+  .corner.left #setup svg,.corner.left #skip svg{width:1.73em;height:1.73em}
+  .corner.left .wide{display:none}
+  .corner.left #skip{padding:6px}
+}
+@media(max-height:520px) and (min-aspect-ratio:94/100){
+  #game.tight .corner.left{left:6px}
+  #game.tight .corner.right{right:6px}
+  #game.tight .corner.left .small{padding:4px 6px;font-size:10px}
+}
+@media(max-aspect-ratio:94/100){
+  .corner.right{flex-direction:row;gap:5px;right:7px}
+  .corner.left{left:8px}
+  #world{background:linear-gradient(#126993 0%,#083055 29%,#080d19 65%)}
+  #world img{width:100%;height:calc(var(--sky-h,34%) + var(--safe-top));object-fit:fill}
+  .corner.left .small#skip{padding:5px;font-size:clamp(10px,2.7vw,14px)}
+}
+@media (min-aspect-ratio:94/100) and (max-aspect-ratio:116/100){
+  #game.tight .corner.left{left:6px}
+  #game.tight .corner.right{right:6px}
+}
+@media (max-height:420px) and (min-aspect-ratio:94/100){
+  #done{bottom:3.8%}
+}
+#game.band .corner{top:7px;gap:6px}
+#game.band .corner.right{right:8px;flex-direction:row}
+#game.band .corner.left{left:8px}
+#game.band .corner.left button.small{width:auto;padding:0 .74em;flex-direction:row;border-radius:11px;font-size:clamp(11px,1.8vh,18px);gap:5px;height:clamp(40px,5.9vh,66px)}
+#game.band .corner.left button.small svg{height:1.21em;width:1.21em}
+@media(max-height:540px){
+  #game.portrait .corner{top:5px}
+  #game.portrait .corner.left .small,#game.band .corner.left .small{width:auto;font-size:11px;height:35px;flex-direction:row;padding:0 7px;gap:4px;border-radius:24px}
+  #game.portrait .corner.left .small svg{height:1.28em;width:1.28em}
+  #game.portrait .corner .icon,#game.band .corner .icon{width:35px;height:35px}
+  #game.portrait #done{bottom:3.1%}
+  #game.portrait #done .next,#game.portrait #done .again{min-height:36px;height:38px;font-size:13px}
+}
+@media(max-width:460px){
+  #game.band #full{display:none}
+}
+
+.seal-option{padding:9px 10px;margin:0 0 12px;background:#061923;border:1px solid #315261;border-radius:8px}
+.seal-option b{font:400 14px MineJP,sans-serif;color:#ffdc8e;display:block;margin-bottom:2px}
+.seal-option input,.check input{accent-color:#1a8e95}
+.seal-option:has(:checked){border-color:#f4bb4c;background:#332115}
+.predict{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.predict b{font:400 16px MineJP,sans-serif;background:#00111da3;color:#38f98a;padding:.36em 0;box-shadow:inset 0 2px 0;border-radius:3px 3px 7px 7px}
+.predict b:nth-child(2){color:#ff785d}.predict b:nth-child(3){color:#ffd856}.predict b:last-child{color:#abebff}.predict b span{display:block;font:bold clamp(9px,2.72vw,12px) "Hiragino Kaku Gothic ProN",system-ui,sans-serif;color:#fffaec;margin-top:4px}
+#game[data-scene=release] #push{z-index:2}
+#game .corner .icon{border-radius:23%}
+#game .corner .small{border-radius:11px}
+#game[data-scene=restart] .corner,#game[data-scene=tension] .corner{opacity:.74}
+@media (max-height:530px){.fire .fuse{inset:101% -18% auto;font-size:10px}.fire .fuse:before{left:20%;right:20%}}
+@media (max-width:365px) and (min-height:531px){.fire .fuse{left:3%;right:3%}}
+@media(max-height:530px){.fire .fuse{white-space:nowrap;font-size:clamp(10px,2.6vh,13px)}}
+@media(max-height:420px),(max-width:460px) and (max-height:540px){
+  #game.band :is(.corner.left #skip,.corner.left #setup){width:44px;height:44px;padding:0;gap:0;justify-content:center}
+  #game.band .corner.left button.small>span{display:none}
+  #game.band .corner.left button.small svg{width:19px;height:19px}
+  #game.band:is([data-scene=box],[data-scene=release]) .corner.right :is(#help,#noteToggle){position:absolute;right:0;top:50px}
+}
+
+
+#game.paused :is(.surface:after,.push.fire){animation-play-state:paused}
+#noteToggle{flex-direction:column;gap:1px}
+#noteToggle span{font:400 clamp(10px,1.26vh,14px)/1.04 MineJP,sans-serif}
+#noteToggle svg{width:49%;height:49%}
+#statement{width:min(464px,calc(100% - var(--safe-left) - var(--safe-right) - 22px));font-family:MineJP,"Hiragino Kaku Gothic ProN",sans-serif;font-weight:400}
+#statement .content{position:relative;background:radial-gradient(ellipse 90% 85% at 50% 3%,#31567159,transparent 94%)}
+#statement h2{letter-spacing:.105em}
+.ribbon{display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,transparent,#000c19ba 18%,#020712c9 84%,transparent);border-block:1px solid #7493ab4f;margin:8px 0;gap:.75em}
+#miniChest{display:block;width:clamp(66px,9.6vh,94px);aspect-ratio:1;background-size:400% 300%;background-position:100% 100%;background-repeat:no-repeat}
+#gradeName{color:var(--accent);font:400 clamp(16px,4.7vw,24px)/1.47 Display,sans-serif;text-shadow:0 .09em #05101c}
+#prizeName{font:bold 1.02em/1.56 "Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;text-align:center;text-wrap:pretty;word-break:auto;overflow-wrap:anywhere;color:#fff7e4;user-select:text;-webkit-user-select:text}
+#prizePhoto{display:block;margin:14px auto 0;max-width:87%;max-height:28vh;object-fit:contain;box-shadow:0 0 0 1px #fce5a3,0 0 0 3px #061427;background:#061427}
+.numbers{margin:1.25em 0 .6em}
+.numbers div{display:flex;align-items:center;justify-content:space-between;gap:.4em;border-top:1px solid #46708a66;min-height:38px}
+.numbers dd{margin:0;font:400 1.6em/1.16 Transit,"Hiragino Kaku Gothic ProN",sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.numbers div:last-child{border-top:2px solid #fed675;margin-top:.49em;padding-top:.47em;color:#ffdf84}
+.numbers div:last-child dd{color:#ffdf84;font-size:clamp(24px,6.4vw,34px)}
+#statement .demoNotice{font:700 12px/1.56 "Hiragino Kaku Gothic ProN",system-ui,sans-serif;color:#becfdc}
+@media (max-width:370px){.numbers div{font-size:13px}#gradeName{font-size:16px}.numbers div:last-child dd{font-size:23px}}
+@media (max-height:540px){#noteToggle span{display:none}#noteToggle svg{height:58%;width:58%}}
+
+/* On a nearly square display the gauges slide up between the keys. */
+#game.band .corner.right{right:8px;flex-direction:column}
+@media(min-height:421px){
+  #game.band .corner.left button.small{height:clamp(46px,7.3vh,69px);width:clamp(48px,7.2vh,68px);font-size:clamp(10px,1.35vh,14px);padding:0;gap:2px;flex-direction:column;justify-content:center}
+  #game.band .corner.left button.small svg{width:1.59em;height:1.59em}
+  #game.band .corner.left button.small .wide{display:none}
+  #game.band .corner .icon{height:clamp(40px,5.9vh,66px);width:clamp(40px,5.9vh,66px)}
+}
+@media (max-height:540px){
+  #game.band .corner.right #full{display:none}
+  #statement .content{display:flex;flex-direction:column;padding:12px 16px 16px}
+  #statement .close.icon{top:8px;right:11px}
+  #statement h2{order:-3;font-size:21px;line-height:1.7;margin-bottom:3px}
+  #statement .ribbon{order:-2;margin:2px 0 3px}
+  #miniChest{width:47px}
+  #statement .numbers{order:-1;margin:0}
+  #statement .numbers div{min-height:32px}
+  #statement .numbers div:first-child{border-top:none}
+  #statement .numbers div:last-child{margin-top:.28em;padding-top:.39em}
+  #statement #prizePhoto{max-height:23vh;max-width:68%}
+}
+/* Keep the return key on the same sheet as the total on short phones. */
+@media (min-height:541px) and (max-height:799px){
+ #statement .content{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:13px;align-items:center;padding:14px 16px 16px;font-size:14px}
+ #statement .close.icon{top:11px;right:13px}
+ #statement h2{font-size:21px;line-height:1.7;margin:0 0 7px}
+ #statement :is(h2,.ribbon,.numbers,.demoNotice,.ok){grid-column:1/-1}
+ #statement .ribbon{margin:0 0 9px}
+ #statement #miniChest{width:clamp(49px,9vh,63px)}
+ #statement #prizePhoto{grid-column:1;grid-row:3;margin:6px auto 8px;max-height:clamp(85px,calc(37vh - 113px),159px);max-width:min(29vw,142px)}
+ #statement #prizeName{grid-column:2;grid-row:3;text-align:start;margin:4px 0 5px;line-height:1.45;word-break:keep-all;text-wrap:balance;line-break:strict}
+ #statement .content:has(#prizeName[hidden]) #prizePhoto{grid-column:1/-1;max-width:75%}
+ #statement #prizePhoto[hidden]+#prizeName{grid-column:1/-1;text-align:center}
+ #statement .numbers{margin:.55em 0 .42em}
+ #statement .numbers div{min-height:clamp(31px,5.6vh,39px)}
+ #statement .demoNotice{margin:2px 0 6px}
+ #statement .ok{margin-top:8px;min-height:46px}
+}
+@media(min-height:541px) and (max-height:600px) and (max-width:360px){
+ #statement #prizeName{font-size:13px;line-height:1.4}
+ #statement #prizePhoto{max-width:24vw}
+ #statement .numbers{margin-top:4px}
+}
+@media(min-height:800px){
+ #statement #prizePhoto{max-height:clamp(128px,calc(100dvh - var(--safe-top) - var(--safe-bottom) - 602px),28vh)}
+}
+#brakes{position:absolute;inset:0;pointer-events:none;z-index:2}
+.brake{position:absolute;isolation:isolate;pointer-events:auto;display:grid;place-items:center;width:var(--size);height:var(--size);border-radius:50%;font-size:var(--size);background:var(--switch) 0 0/100% 200% no-repeat;filter:drop-shadow(0 .045em .024em #02030fd1)}
+.brake span{position:absolute;display:flex;align-items:center;justify-content:center;background:var(--switch) 0 100%/100% 200% no-repeat;inset:0;z-index:1;color:#fffcd8;text-shadow:0 .048em #931900,0 .099em #520305,0 0 .19em #7b0407;transition:transform .07s ease-out,filter .14s linear;font:400 .13em/1 Display,sans-serif;letter-spacing:-.045em;padding-bottom:.58em}
+.brake.lit:after{content:"";position:absolute;inset:17%;border-radius:50%;box-shadow:0 -.05em .045em #ffb7319f,0 -.03em .176em #f75000a6;animation:burn .349s ease-in-out infinite alternate}
+@keyframes burn{0%{opacity:.41}100%{opacity:1}}
+#brakes .brake[aria-disabled=true]{cursor:default}
+#brakes .brake[aria-disabled=true] span{filter:brightness(.52) saturate(.47)}
+#brakes .brake:active{transform:none}
+#brakes .brake.lit:active span,#brakes .brake.ordered span{transform:translateY(4.4%) scale(.945)}
+#brakes .brake.caught span{filter:hue-rotate(147deg) brightness(.963) saturate(.855)}
+#brakes .brake:focus-visible{outline:3px solid #fff48e;outline-offset:0}
+#game.paused .brake:after{animation-play-state:paused}
+#miniChest.ore{background-size:300% 200%;background-position:50% 0}
+#oreOnly{color:#ffe1aa;margin:.5em auto;text-align:center;font-size:clamp(12px,3.5vw,15px);line-height:1.46}
+
+#buffering{position:absolute;pointer-events:none;z-index:9;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:12px;border:1px solid #d4ac63;box-shadow:0 5px 28px #000b;background:#051529ed;padding:10px 22px;white-space:nowrap;color:#fff1b5;font:400 15px MineJP,sans-serif}
+#load{background:radial-gradient(ellipse 76% 65% at 50% 48%,#124b66 0%,#06263f 42%,#020b1e 96%)}
+#load img{filter:drop-shadow(0 7px 16px #020c24aa);aspect-ratio:1.74;object-fit:contain}
+#load progress{height:9px;border:1px solid #48708b;border-radius:8px;overflow:hidden;background:#030d20}
+#load progress::-webkit-progress-bar{background:#030d20}
+#load progress::-webkit-progress-value{background:linear-gradient(#fff9a6,#ffb121 57%,#e3770e);border-radius:7px}
+#load progress::-moz-progress-bar{background:#ffb121}
+
+#form input[aria-invalid=true]{border-color:#ff9874;outline:2px solid #ff9874;outline-offset:1px}
+
+#game:has(#buffering:not([hidden])) #stage{filter:brightness(.54)}
+
+/* A very short chapter stage has just one button of headroom over the
+   board. Dock sound alongside the four chapter selectors in that case. */
+@media(max-height:430px) and (max-width:550px){
+  #chapters:has(+ #game.band){padding-right:calc(59px + env(safe-area-inset-right,0px))}
+  #chapters + #game.band{overflow:visible}
+  #chapters + #game.band .corner.right #sound{position:absolute;top:-59px;right:0}
+  #chapters + #game.band .corner.right :is(#help,#noteToggle){position:static}
+}
+@media(max-height:470px){
+  #chapters + #game.portrait .corner{top:1px}
+}
+</style>
+</head>
+<body>
+<main id="game" data-mode="loading" aria-label="GOLD DIVE 採掘ゲーム">
+  <div id="world" aria-hidden="true"><img id="cave" alt=""><img id="grotto" alt=""><img id="forge" alt=""><canvas hidden id="lights"></canvas></div>
+  <div id="stage" inert>
+    <canvas id="scene" aria-label="自動採掘で地下200mの宝箱を目指します"></canvas>
+    <div class="corner left">
+      <!--demo-open--><button id="setup" class="small bevel" aria-label="デモ設定"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-sliders-horizontal"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" />
+</svg>
+<span>デモ<span class="wide">設定</span></span></button><!--demo-close-->
+      <button aria-label="スキップ" id="skip" class="small bevel" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-skip-forward"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 4v16" />
+  <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />
+</svg>
+<span>スキップ</span></button>
+    </div>
+    <div class="corner right">
+      <button id="sound" aria-label="音を消す" aria-pressed="true" class="icon bevel"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-volume-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+  <path d="M16 9a5 5 0 0 1 0 6" />
+  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+</svg>
+<!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-volume-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" />
+  <path d="m16.5 14.5 5-5" />
+  <path d="m16.5 9.5 5 5" />
+</svg>
+</button>
+      <button id="help" aria-label="遊び方・音量" title="遊び方・音量" class="icon bevel"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-circle-question-mark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" />
+</svg>
+</button>
+      <button id="noteToggle" aria-label="獲得結果の内訳" title="獲得結果の内訳" class="icon bevel" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-receipt-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 16H8" />
+  <path d="M14 8H8" />
+  <path d="M16 12H8" />
+  <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
+</svg>
+<span>内訳</span></button>
+      <button id="full" aria-label="全画面表示" class="icon bevel"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-maximize"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+</svg>
+<!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-minimize"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+  <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+  <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+  <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+</svg>
+</button>
+    </div>
+    <div id="brakes" role="group" aria-label="三連ドラムの停止ボタン" hidden>
+      <button type="button" class="brake" aria-label="左のドラムを止める" aria-keyshortcuts="1" id="stop0"><span>STOP</span></button>
+      <button type="button" class="brake" aria-label="中央のドラムを止める" aria-keyshortcuts="2" id="stop1"><span>STOP</span></button>
+      <button type="button" class="brake" aria-label="右のドラムを止める" aria-keyshortcuts="3" id="stop2"><span>STOP</span></button>
+    </div>
+    <button id="push" class="push" hidden>
+      <span class="surface"><span class="cap"><strong id="action">PUSH</strong><span id="subtitle">採掘スタート</span></span></span>
+      <span class="fuse" aria-hidden="true">まもなく自動で開きます</span>
+    </button>
+    <div id="done" hidden>
+      <!--demo-open--><button class="bevel small again" id="replay"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-rotate-ccw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</svg>
+リプレイ</button><!--demo-close-->
+      <button class="bevel next" id="next">次の採掘 <!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</button>
+    </div>
+    <div id="status" class="sr" role="status" aria-live="polite"></div>
+  </div>
+  <div id="load"><div><img id="loadLogo" src="assets/logoSmall-b1ab918fc6a3.webp" alt="GOLD DIVE"><p id="loadingText">鉱山を準備中</p><progress max="1" value="0"></progress><button class="bevel" id="retry" hidden>再読み込み</button></div></div>
+  <div id="buffering" role="status" hidden>演出を読み込み中…</div>
+  <dialog id="statement" aria-labelledby="detailTitle">
+    <div class="content">
+      <h2 id="detailTitle">採掘記録</h2>
+      <button class="close icon bevel" aria-label="閉じる"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button>
+      <div class="ribbon"><i id="miniChest"></i><strong id="gradeName"></strong></div>
+      <img id="prizePhoto" hidden alt="景品画像">
+      <p id="prizeName" hidden></p>
+      <p id="oreOnly" hidden>宝箱は未到達。採掘した分を回収しました。</p>
+      <dl class="numbers">
+        <div><dt>回収した鉱石</dt><dd id="oreTotal"></dd></div>
+        <div><dt>採掘ポイント</dt><dd id="beforeBonus"></dd></div>
+        <div id="extraRow"><dt id="extraName">宝箱ボーナス</dt><dd id="extra"></dd></div>
+        <div><dt>獲得ポイント</dt><dd id="afterBonus"></dd></div>
+      </dl>
+      <!--demo-open--><p class="demoNotice">デモには景品やポイントが付きません。</p><!--demo-close-->
+      <button type="button" class="bevel next close ok">結果に戻る</button>
+    </div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="content">
+      <h2 id="guideTitle">遊び方・音量</h2>
+      <button class="close icon bevel" aria-label="閉じる"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button>
+      <div class="levels" role="group" aria-label="音量">
+        <div>
+          <label for="musicLevel"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-music-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m19 6-5.2-3.9a.5.5 0 0 0-.8.4V18" />
+  <circle cx="9" cy="18" r="4" />
+</svg>
+BGM</label>
+          <input id="musicLevel" type="range" min="0" max="100" value="80">
+          <span aria-hidden="true">80%</span>
+        </div>
+        <div>
+          <label for="effectsLevel"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-audio-lines"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 10v3" />
+  <path d="M6 6v11" />
+  <path d="M10 3v18" />
+  <path d="M14 8v7" />
+  <path d="M18 5v13" />
+  <path d="M22 10v3" />
+</svg>
+効果音</label>
+          <input id="effectsLevel" type="range" min="0" max="100" value="80">
+          <span aria-hidden="true">80%</span>
+        </div>
+        <section class="listen" id="listen">
+          <strong lang="en">BRASS RUSH · UVI</strong>
+          <button type="button" id="audition" aria-pressed="false" class="bevel"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+<!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-square"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+</svg>
+<b>試聴</b></button>
+        </section>
+        <p class="note" id="mutedNotice" hidden>消音中です。右上のスピーカーで音を戻せます。</p>
+      </div>
+      <p>PUSHでピコが掘り始めます。最初の持ち分は16回。バッテリーを拾いながら地下200mの宝箱へ。</p>
+      <div class="table">
+        <div><i class="pickup coin"></i><span><b>コイン・宝石</b>掘り当てた分を採掘ポイントに加算</span></div>
+        <div><i class="pickup tnt"></i><span><b>ダイナマイト</b>周囲の岩をまとめて爆破</span></div>
+        <div><i class="pickup rocket"></i><span><b>ロケット</b>横一列の鉱石を一気に回収</span></div>
+        <div><i class="pickup cell"></i><span><b>バッテリー</b>採掘回数を追加。覚醒すると連続で貫通！</span></div>
+      </div>
+      <p><b>あと1マスで電池切れ。</b> 復活すれば最後の一撃へ。動力が止まっても、ランプが再点灯することがあります。再起動しなければ採掘した分を持ち帰ります。</p>
+      <p><b>三連ドラム</b> が降りてきたら、赤いボタンを好きな順に押します。そろった絵柄が次の採掘で発動。手を離しても自動で進みます。</p>
+      <p><b>ベルが鳴ったら、ロゴの下に注目。</b> 結晶が光ると、色が宝箱の等級のヒントになります。合図が出ないこともあります。</p>
+      <div class="predict" aria-label="合図の見方"><b>緑<span>3等以上</span></b><b>赤<span>2等以上</span></b><b>金<span>1等</span></b><b>虹<span>1等 PREMIUM</span></b></div>
+      <p><b>封印モード</b> では合図も宝箱の色も秘密です。道中は鉱石の個数を数え、開錠時か採掘終了時にポイントを表示します。</p>
+      <p><b>最後はもう一度PUSH。</b> 押さなくても自動で開きます。BOOSTで1.8倍速。電池が切れると等速に戻ります。スキップで結果へ進めます。</p>
+      <p class="note">確定済みの結果を再生します。どの操作でも等級やポイントは変わりません。採掘ポイントは最後の獲得ポイントに含まれます。</p>
+      <label class="check"><input type="checkbox" id="reduce">画面の揺れと光の演出を抑える</label>
+      <button class="bevel next close ok">ゲームに戻る</button>
+    </div>
+  </dialog>
+  <!--demo-open-->
+  <dialog id="config" aria-label="デモ設定">
+    <form id="form" class="content" novalidate>
+      <header>
+        <h2>デモ設定</h2>
+        <button type="button" class="close icon bevel" aria-label="閉じる"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button>
+      </header>
+      <div id="options">
+        <p class="note">指定したポイントが最終合計です。抽選や景品の付与はありません。</p>
+        <fieldset aria-describedby="rankHint"><legend>結果の等級</legend><div id="grades"></div></fieldset>
+        <div class="fields">
+          <label>獲得ポイント<input name="points" required type="text" inputmode="numeric" pattern="[0-9]{1,8}" aria-describedby="error" autocomplete="off"></label>
+          <label>演出パターン<select name="route" aria-describedby="rankHint"></select></label>
+        </div>
+        <label class="check seal-option"><input type="checkbox" name="drums"><span><b>三連ドラム</b>地下で3つのドラムを止める</span></label>
+        <label class="check seal-option"><input type="checkbox" name="sealed"><span><b>封印モード</b>開錠・終了まで色と得点を隠す</span></label>
+        <label>景品名 <span>任意</span><input type="text" name="prize" placeholder="例　限定カードセット" maxlength="60" autocomplete="off"></label>
+        <div class="fields media-fields">
+          <label>景品画像 <span>任意</span><span class="choose-image"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-image-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 5h6" />
+  <path d="M19 2v6" />
+  <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+<span id="fileLabel">画像を選択</span><input type="file" id="picture" accept="image/jpeg,image/png,image/webp"></span></label>
+          <label>シード <span>採掘ルートを再現</span><span class="seedrow"><input type="text" inputmode="numeric" required name="seed" pattern="[0-9]{1,10}" aria-describedby="error" autocomplete="off"><button type="button" id="reroll" class="icon bevel" aria-label="シードを変更"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg aria-hidden="true" focusable="false"
+  class="lucide lucide-dices"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="12" height="12" x="2" y="10" rx="2" ry="2" />
+  <path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6" />
+  <path d="M6 18h.01" />
+  <path d="M10 14h.01" />
+  <path d="M15 6h.01" />
+  <path d="M18 9h.01" />
+</svg>
+</button></span></label>
+        </div>
+        <div id="attachment" hidden><img id="preview" alt="景品のプレビュー"><button type="button" id="clear">画像を外す</button></div>
+      </div>
+      <footer>
+        <div id="rankHint" role="status"></div>
+        <div id="error" role="alert"></div>
+        <button class="bevel next ok" type="submit" id="save">この結果で準備する</button>
+      </footer>
+    </form>
+  </dialog>
+  <!--demo-close-->
+</main>
+<noscript>JavaScriptを有効にして開いてください。</noscript>
+
+<script>
+(()=>{
+  const note=document.getElementById('loadingText');
+  if(!location.protocol.startsWith('http')){
+    note.textContent='オフラインでは GOLD-DIVE.html を開いてください。';
+    return;
+  }
+  // A deferred script can still be waiting for its first byte. Its own
+  // startup timeout cannot run until the download has completed.
+  const runtime=document.getElementById('runtime'),retry=document.getElementById('retry');
+  function show(text){
+    note.textContent=text;
+    retry.hidden=false;
+    retry.onclick=()=>location.reload();
+  }
+  const timer=setTimeout(()=>show('読み込みに時間がかかっています'),12000);
+  runtime.addEventListener('load',()=>clearTimeout(timer),{once:true});
+  runtime.addEventListener('error',()=>{
+    clearTimeout(timer);
+    show('読み込みに失敗しました');
+  },{once:true});
+})();
+</script></body>
+<!--
+@fontsource/dela-gothic-one
+Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+@fontsource/barlow-condensed
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ThinItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLight.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraLightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Light.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-LightItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Regular.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Italic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Medium.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-MediumItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-SemiBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Bold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBold.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-ExtraBoldItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-Black.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) BarlowCondensed-BlackItalic.ttf: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+@fontsource/m-plus-rounded-1c
+Copyright 2016 The Rounded M+ Project Authors. MPLUSRounded1c-Light.ttf: Copyright 2016 The Rounded M+ Project Authors. MPLUSRounded1c-Regular.ttf: Copyright 2016 The Rounded M+ Project Authors. MPLUSRounded1c-Medium.ttf: Copyright 2016 The Rounded M+ Project Authors. MPLUSRounded1c-Bold.ttf: Copyright 2016 The Rounded M+ Project Authors. MPLUSRounded1c-ExtraBold.ttf: Copyright 2016 The Rounded M+ Project Authors. MPLUSRounded1c-Black.ttf: Copyright 2016 The Rounded M+ Project Authors.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+lucide-static
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+GOLD DIVE - sound effects
+Short edits from CC0 1.0 audio. Music and synthesis by GOLD DIVE.
+https://creativecommons.org/publicdomain/zero/1.0/
+Kenney - https://kenney.nl/assets/rpg-audio
+Kenney - https://kenney.nl/assets/casino-audio
+rubberduck - https://opengameart.org/content/100-cc0-sfx-2
+qubodup - https://opengameart.org/content/metal-interactions
+BMacZero / Brian MacIntosh - https://opengameart.org/content/metal-impact-sounds
+bart - https://opengameart.org/content/chain-winch-sounds
+qubodup - https://opengameart.org/content/7-mechanical-clicks-and-buzzes
+bart - https://opengameart.org/content/31-pings-and-metal-filing-sounds
+Spring Spring - https://opengameart.org/content/mechanical-explosion
+
+-->
+</html>
