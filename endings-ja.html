@@ -11,12 +11,12 @@
 <link rel="alternate" hreflang="ja" href="https://tomohiro1201-jpg.github.io/gold-dive/endings-ja.html">
 <link rel="alternate" hreflang="x-default" href="https://tomohiro1201-jpg.github.io/gold-dive/endings.html">
 <meta property="og:locale:alternate" content="en_US">
-<meta name="description" content="地下9,000m、残り2段。通常到達、復活失敗、復活成功、逆転復活を選んで見比べよう。">
+<meta name="description" content="地下9,000m、残り2段。通常到達、復活なし、復活成功、逆転復活を選んで見比べよう。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="GOLD DIVE">
 <meta property="og:title" content="GOLD DIVE｜終盤の4つの演出">
-<meta property="og:description" content="地下9,000m、残り2段。通常到達、復活失敗、復活成功、逆転復活を選んで見比べよう。">
+<meta property="og:description" content="地下9,000m、残り2段。通常到達、復活なし、復活成功、逆転復活を選んで見比べよう。">
 <meta property="og:url" content="https://tomohiro1201-jpg.github.io/gold-dive/endings-ja.html">
 <meta property="og:image" content="https://tomohiro1201-jpg.github.io/gold-dive/gold-dive.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="GOLD DIVE。青い結晶の鉱山でピコが虹色の宝箱を発見。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GOLD DIVE｜終盤の4つの演出">
-<meta name="twitter:description" content="地下9,000m、残り2段。通常到達、復活失敗、復活成功、逆転復活を選んで見比べよう。">
+<meta name="twitter:description" content="地下9,000m、残り2段。通常到達、復活なし、復活成功、逆転復活を選んで見比べよう。">
 <meta name="twitter:image" content="https://tomohiro1201-jpg.github.io/gold-dive/gold-dive.jpg">
 <meta name="twitter:image:alt" content="GOLD DIVE。青い結晶の鉱山でピコが虹色の宝箱を発見。">
 <link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
@@ -34,14 +34,14 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="preload" as="fetch" crossorigin href="assets/sound-8b63f4f66d04.bin">
 <link rel="preload" as="fetch" crossorigin href="assets/layers-5a59ab419f6e.json">
-<script id="runtime" defer src="assets/endings-2c9c94d06582.js"></script>
+<script id="runtime" defer src="assets/endings-0881bdf80cf6.js"></script>
 <link rel="preload" as="image" href="assets/logoSmall-b1ab918fc6a3.webp">
 <link rel="preload" as="image" href="assets/cave-73cb1b435d1f.webp">
 <link rel="preload" as="image" href="assets/ore-11fa0c413ae1.webp">
 <link rel="preload" as="image" href="assets/pico-00d0ee1ca10f.webp">
 <link rel="preload" as="image" href="assets/loot-42a8bcb491e5.webp">
 <link rel="preload" as="image" href="assets/buttons-88e7fc64b3ca.webp">
-<style>@font-face{font-family:MineJP;font-display:swap;src:url(assets/MineJP-e077a908f45e.woff2) format("woff2")}@font-face{font-family:Transit;font-display:swap;src:url(assets/Transit-aa01966de3f6.woff2) format("woff2")}@font-face{font-family:Display;font-display:swap;src:url(assets/Display-733438d3308d.woff2) format("woff2")}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+<style>@font-face{font-family:MineJP;font-display:swap;src:url(assets/MineJP-10b3000f5d11.woff2) format("woff2")}@font-face{font-family:Transit;font-display:swap;src:url(assets/Transit-aa01966de3f6.woff2) format("woff2")}@font-face{font-family:Display;font-display:swap;src:url(assets/Display-5694bbd4ff3f.woff2) format("woff2")}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color:#fff;background:#030918;font:700 16px/1.6 "Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%;--gold:linear-gradient(#fff5c3,#ffc851 16%,#ffa522 29%,#ad4b0a 49%,#f88b18 68%,#ffe286 90%,#a14c0b);--deep:linear-gradient(#28445a,#081731 70%,#123d59)}
 body,html,#game,#stage,#world,#scene,#load,#lights,#world img{width:100%;height:100%;margin:0;overflow:hidden}
 body{user-select:none;-webkit-user-select:none;overscroll-behavior:none}
@@ -449,6 +449,80 @@ dialog:modal{
 #game{--safe-top:0px;top:var(--strip);height:calc(100% - var(--strip))}
 @supports(height:100dvh){#game{height:calc(100dvh - var(--strip))}}
 #setup,#full{display:none!important}
+/* Japanese labels and numbers share the arcade controls with the artwork. */
+#game .push.boost .cap strong{font-size:.212em;letter-spacing:.01em;white-space:nowrap}
+#game .push.speed .cap span{font-size:max(10px,.143em);letter-spacing:.02em;white-space:nowrap}
+#game .brake.caught span{font:400 .136em/1 MineJP,sans-serif;letter-spacing:0;padding-bottom:.55em}
+#guide .content{line-height:1.59;line-break:strict}
+#guide .unit{white-space:nowrap}
+#guide p>b{color:#ffda86}
+#guide .table div{font-size:.93em}
+#guide .table b{margin-bottom:3px}
+#guide .check{min-height:44px}
+#guide .predict b span{font-size:clamp(10px,2.8vw,13px)}
+#statement .demoNotice,#config .note,#guide p{text-wrap:pretty}
+#grades label span {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;font:inherit;color:inherit;gap:0 .2em}
+#grades label small {font:400 clamp(10px,2.95vw,14px)/1.3 Transit,sans-serif;color:#acefff}
+#tutorial .powerOut{margin-bottom:4px}
+#tutorial .rankHints{flex-wrap:nowrap}
+#tutorial li>div:last-child{min-width:0}
+@media(max-height:560px) and (min-width:465px){
+  #game #tutorial h3{display:block;text-wrap:balance}
+  #game #tutorial h3>span:first-child{margin-right:4px}
+  #tutorial li{padding-inline:4px}
+  #tutorial .powerOut{margin:3px auto 4px}
+}
+@media(max-height:380px) and (min-width:465px){
+  #game #tutorial li{padding:2px 4px;gap:2px}
+  #game #tutorial .briefArt{width:28px}
+  #game #tutorial footer{padding-block:5px 2px}
+}
+@media(max-height:560px) and (min-width:465px) and (max-width:625px){
+  #game #tutorial li p{font-size:11.5px;line-height:1.21}
+  #game #tutorial ol{grid-template-columns:1.04fr 1fr 1.04fr}
+  #game #tutorial li{padding-inline:2px}
+  #game #tutorial h3{font-size:clamp(12px,2.42vw,15px)}
+}
+@media(max-height:345px) and (min-width:465px){
+  #game #tutorial h3{margin-bottom:1px}
+  #game #tutorial .rankHints{margin-top:2px}
+  #game #tutorial .powerOut{margin-block:2px 4px}
+  #game #tutorialOK{min-height:44px}
+}
+
+@media(max-width:464px) and (min-height:511px) and (max-height:600px) {
+  #game #tutorial .briefLogo{width:76px}
+  #game #tutorial li{padding-block:3px}
+  #game #tutorial footer{padding:7px 0 2px}
+  #game #tutorial footer p{margin-top:7px}
+  #game #tutorial .powerOut{margin:4px auto}
+}
+@media(max-width:464px) and (max-height:545px) {
+  #game #tutorial .powerOut .optional{display:none}
+  #game #tutorial .powerOut{font-size:11px}
+  #game #tutorial footer{padding:7px 0 2px}
+}
+@media(max-width:464px) and (max-height:435px) {
+  #game #tutorial footer{padding-block:6px 2px}
+  #game #tutorial li{padding-block:1px}
+  #game #tutorial .diveBrief{padding-block:2px}
+  #game #tutorial .powerOut{margin:1px auto 3px}
+}
+@media(max-width:464px) and (max-height:340px) {
+  #game #tutorial li p{line-height:1.2}
+  #game #tutorial .powerOut{margin-block:1px}
+}
+
+@media(max-height:600px){
+  #game #tutorialOK:focus-visible{outline:2px solid #73ecff;outline-offset:2px}
+  #game #tutorialOK{max-width:calc(100% - 14px)}
+}
+@media(max-height:545px) and (max-width:464px) {
+  #game #tutorial{--brief-h:calc(100vh - var(--safe-top) - var(--safe-bottom) - 14px)}
+  @supports(height:100dvh){
+    #game #tutorial{--brief-h:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 14px)}
+  }
+}
 /* The language switch shares the ready screen with the demo controls.
    It never overlays the reels, an active dive or the results. */
 #language{color:#e4f6ff;min-width:44px;height:clamp(44px,5.85vh,66px);padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;text-decoration:none;font:800 14px/1.15 system-ui,sans-serif;white-space:nowrap}
@@ -577,6 +651,9 @@ dialog:modal{
 #tutorial h3 span{flex-shrink:0}
 #tutorial li p{line-break:strict;text-wrap:pretty}
 #tutorial .rankHints b{white-space:nowrap}
+#tutorial .keep{white-space:nowrap}
+html:lang(en) #tutorial .rankHints b{font:400 clamp(13px,3.65vw,17px)/1.1 Transit,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+html:lang(en) #tutorial .powerOut{text-wrap:balance}
 @media(max-width:355px),(max-height:610px) and (max-width:464px){
   #tutorial{--brief-art:57px}
   #tutorial .briefBody{padding-inline:6px}
@@ -603,6 +680,7 @@ dialog:modal{
   #tutorial p{font-size:11.5px;line-height:1.24}
   #tutorial h3,:lang(en) #tutorial h3{font-size:clamp(13px,2.6vw,15px);gap:4px}
   #tutorial .briefArt{width:32px}
+  html:lang(en) #tutorial .rankHints b{font-size:12px}
 }
 @media(max-height:560px) and (min-width:465px) and (max-width:520px){
   #tutorial h3 span{display:none}
@@ -634,6 +712,42 @@ dialog:modal{
   #tutorial .rankHints{margin-top:2px}
   #tutorial .rankHints b{padding-block:0}
   #tutorial .shortDigs{display:inline;color:#ffda82;font-weight:bold}
+  html:lang(en) #tutorial .rebootHint{display:none}
+  html:lang(en) #tutorial li{padding-block:2px}
+  html:lang(en) #tutorial .rankHints b{font-size:12px}
+  html:lang(en) #tutorial footer{padding-block:4px 1px}
+}
+/* Keep the two prize labels together and the power hint clear of the focus ring. */
+html:lang(en) #tutorial .powerOut{margin-bottom:4px}
+html:lang(en) #tutorial .rankHints{flex-wrap:nowrap}
+html:lang(en) #tutorial .rankHints b{letter-spacing:0}
+@media(max-height:560px) and (min-width:465px){
+  html:lang(en) #tutorial .briefBody{padding-inline:5px}
+  html:lang(en) #tutorial li>div:last-child{width:100%;min-width:0}
+  html:lang(en) #tutorial .rankHints b{font-size:clamp(11px,1.9vw,16px);padding:2px}
+  html:lang(en) #tutorial .powerOut{margin:4px auto}
+  html:lang(en) #tutorial h3{font-size:clamp(13px,2.48vw,22px)}
+  html:lang(en) #tutorial .briefArt{width:clamp(32px,calc(38vh - 92px),64px)}
+}
+@media(max-height:380px) and (min-width:465px){
+  html:lang(en) #tutorial li{padding:3px 4px 4px;gap:2px}
+  html:lang(en) #tutorial p{font-size:clamp(11.5px,1.55vw,13px);line-height:1.25}
+  html:lang(en) #tutorial footer{padding-block:6px 3px}
+}
+@media(max-height:560px) and (min-width:465px) and (max-width:620px){
+  html:lang(en) #tutorial ol{grid-template-columns:.92fr 1fr 1.18fr}
+  html:lang(en) #tutorial .rankHints{gap:2px}
+  html:lang(en) #tutorial .rankHints b{font-size:11px}
+}
+@media(max-height:415px) and (max-width:464px){
+  html:lang(en) #tutorial .powerOut{margin:2px auto 4px}
+  html:lang(en) #tutorial .rankHints b{padding-block:0}
+  html:lang(en) #tutorial footer{padding-block:6px 1px}
+}
+@media(max-width:355px) and (min-height:511px) and (max-height:600px){
+  html:lang(en) #tutorial .briefLogo{width:76px}
+  html:lang(en) #tutorial li{padding-block:4px}
+  html:lang(en) #tutorial .powerOut{font-size:11.5px}
 }
 </style>
 </head>
@@ -756,7 +870,7 @@ dialog:modal{
   <path d="M12 17h.01" />
 </svg>
 </button>
-      <button id="noteToggle" aria-label="獲得結果の内訳" title="獲得結果の内訳" class="icon bevel" hidden><!-- @license lucide-static v1.94.0 - ISC -->
+      <button id="noteToggle" aria-label="ポイントの内訳" title="ポイントの内訳" class="icon bevel" hidden><!-- @license lucide-static v1.94.0 - ISC -->
 <svg aria-hidden="true" focusable="false"
   class="lucide lucide-receipt-text"
   xmlns="http://www.w3.org/2000/svg"
@@ -813,10 +927,10 @@ dialog:modal{
 </svg>
 </button>
     </div>
-    <div id="brakes" role="group" aria-label="三連ドラムの停止ボタン" hidden>
-      <button type="button" class="brake" aria-label="左のドラムを止める" aria-keyshortcuts="1" id="stop0"><span>STOP</span></button>
-      <button type="button" class="brake" aria-label="中央のドラムを止める" aria-keyshortcuts="2" id="stop1"><span>STOP</span></button>
-      <button type="button" class="brake" aria-label="右のドラムを止める" aria-keyshortcuts="3" id="stop2"><span>STOP</span></button>
+    <div id="brakes" role="group" aria-label="リールの停止ボタン" hidden>
+      <button type="button" class="brake" aria-label="左のリールを止める" aria-keyshortcuts="1" id="stop0"><span>STOP</span></button>
+      <button type="button" class="brake" aria-label="中央のリールを止める" aria-keyshortcuts="2" id="stop1"><span>STOP</span></button>
+      <button type="button" class="brake" aria-label="右のリールを止める" aria-keyshortcuts="3" id="stop2"><span>STOP</span></button>
     </div>
     <button id="push" class="push" hidden>
       <span class="surface"><span class="cap"><strong id="action">PUSH</strong><span id="subtitle">採掘スタート</span></span></span>
@@ -884,14 +998,14 @@ dialog:modal{
       <div class="ribbon"><i id="miniChest"></i><strong id="gradeName"></strong></div>
       <img id="prizePhoto" hidden alt="景品画像">
       <p id="prizeName" hidden></p>
-      <p id="oreOnly" hidden>宝箱は未到達。採掘した分を回収しました。</p>
+      <p id="oreOnly" hidden>宝箱まであと1段でした。<br>採掘ポイントはすべて獲得しました。</p>
       <dl class="numbers">
         <div><dt>回収した鉱石</dt><dd id="oreTotal"></dd></div>
         <div><dt>採掘ポイント</dt><dd id="beforeBonus"></dd></div>
         <div id="extraRow"><dt id="extraName">宝箱ボーナス</dt><dd id="extra"></dd></div>
         <div><dt>獲得ポイント</dt><dd id="afterBonus"></dd></div>
       </dl>
-      <!--demo-open--><p class="demoNotice">デモには景品やポイントが付きません。</p><!--demo-close-->
+      <!--demo-open--><p class="demoNotice">デモ用のポイントです。実際の景品はありません。</p><!--demo-close-->
       <button type="button" class="bevel next close ok">結果に戻る</button>
     </div>
   </dialog>
@@ -999,21 +1113,22 @@ BGM</label>
         <p class="note" id="mutedNotice" hidden>消音中です。右上のスピーカーで音を戻せます。</p>
       </div>
       <p id="playIntro">上のボタンで演出を選ぶと、深度9,000mから再生します。途中でも切り替えられます。</p>
-      <p><b>全20段、1段は500m分の地層。</b> 進むルートはピコにおまかせ。足りない4段は電池や連続貫通で補えます。</p>
+      <p><b>目標は地下<span class="unit">10,000m</span>の宝箱！</b><br>1回で1段（<span class="unit">500m</span>）進みます。全20段に対し、最初に掘れるのは16回。残り4段を進むカギは電池と連続貫通です。</p>
       <div class="table">
-        <div><i class="pickup coin"></i><span><b>コイン・宝石</b>「＋」は今回の獲得分。左上に採掘ポイントがたまります。</span></div>
-        <div><i class="pickup tnt"></i><span><b>ダイナマイト</b>周囲の岩をまとめて爆破</span></div>
-        <div><i class="pickup rocket"></i><span><b>ロケット</b>横一列の鉱石を一気に回収</span></div>
-        <div><i class="pickup cell"></i><span><b>バッテリー</b>掘れる回数が増えます。連続貫通中は残り回数を使わずに進みます。</span></div>
+        <div><i class="pickup coin"></i><span><b>コイン・宝石</b>「＋65」なら<span class="unit">65ポイント</span>獲得！ 合計は左上で確認できます。</span></div>
+        <div><i class="pickup cell"></i><span><b>電池と連続貫通</b>「＋」の電池で掘れる回数が<span class="unit">1〜2回</span>増えます。<br>「»」の電池で連続貫通！ 通常の残り回数を減らさずに、<span class="unit">3段</span>進みます。</span></div>
+        <div><i class="pickup tnt"></i><span><b>ダイナマイト</b>周りの岩を爆破し、鉱石をまとめて回収します。</span></div>
+        <div><i class="pickup rocket"></i><span><b>ロケット</b>横一列のコインや宝石をまとめて回収します。</span></div>
       </div>
-      <p><b>あと1マスで電池切れ。</b> 復活すれば最後の一撃へ。動力が止まっても、ランプが再点灯することがあります。再起動しなければ採掘した分を持ち帰ります。</p>
-      <p><b>三連ドラムは自動で止まります。</b> 自分で止めるなら、好きな順でSTOPを押そう。そろった絵柄の効果が次の採掘で発動します。</p>
-      <p><b>地下10,000mでピコの真下の宝箱が開きます。</b> 銀は4等、緑は3等、赤は2等、金は1等。金からPREMIUMに変わることも！ 宝箱の倍率やボーナスで、採掘ポイントがさらに増えることがあります。</p>
-      <p><b>ベルが鳴ったら、ロゴの下に注目。</b> 結晶が光ると、色が宝箱の等級のヒントになります。合図が出ないこともあります。</p>
-      <div class="predict" aria-label="合図の見方"><b>緑<span>3等以上</span></b><b>赤<span>2等以上</span></b><b>金<span>1等</span></b><b>虹<span>1等 PREMIUM</span></b></div>
-      <p><b>封印モード</b> では合図も宝箱の色も秘密です。道中は鉱石の個数を数え、開錠時か採掘終了時にポイントを表示します。</p>
-      <p><b>最後はもう一度PUSH。</b> 押さなくても自動で開きます。BOOSTで1.8倍速。電池が切れると等速に戻ります。スキップで結果へ進めます。</p>
-      <p class="note">確定済みの結果を再生します。どの操作でも等級やポイントは変わりません。採掘ポイントは最後の獲得ポイントに含まれます。</p>
+      <p><b>あと1段で電池が切れたら？</b><br>ピコのランプに注目！ もう一度光れば復活し、最後の1段を掘れます。宝箱に届かなくても、採掘ポイントはすべて獲得できます。</p>
+      <p><b>リールは自動で止まります</b><br>自分で止めるときは、好きな順にSTOPを押します。キーボードの1・2・3でも止められます。絵柄がそろうと、次の採掘で効果が発動します。</p>
+      <p><b>どの宝箱が開く？</b><br>最深部に着くと、ピコの真下の宝箱が自動で開きます。PUSHを押すとすぐに開けられます。採掘ポイントに宝箱の倍率がかかったり、ボーナスが加わったりします。</p>
+      <p><b>宝箱の色と等級</b><br>銀は4等、緑は3等、赤は2等、金は1等。金の宝箱は<span class="unit">1等 PREMIUM</span>に昇格することも！</p>
+      <p><b>ベルが鳴ったらロゴの下に注目！</b><br>結晶の色が等級のヒントです。光らないこともあります。</p>
+      <div class="predict" aria-label="結晶の色と等級"><b>緑<span>3等以上</span></b><b>赤<span>2等以上</span></b><b>金<span>1等</span></b><b>虹<span>1等 PREMIUM</span></b></div>
+      <p><b>封印モード</b><br>結晶のヒントと宝箱の色が隠れます。採掘中はポイントの代わりに集めた鉱石の数が表示されます。</p>
+      <p><b>再生速度とスキップ</b><br>BOOSTを押すと1.8倍速になり、もう一度押すと等速に戻ります。電池が切れたときも等速に戻ります。スキップするとすぐに結果を確認できます。</p>
+      <p class="note">等級と合計ポイントは採掘開始前に決まっています。どのボタンをいつ押しても結果は変わりません。</p>
       <label class="check"><input type="checkbox" id="reduce">画面の揺れと光の演出を抑える</label>
       <button class="bevel next close ok">ゲームに戻る</button>
     </div>
@@ -1042,14 +1157,14 @@ BGM</label>
 </button>
       </header>
       <div id="options">
-        <p class="note">指定したポイントが最終合計です。抽選や景品の付与はありません。</p>
-        <fieldset aria-describedby="rankHint"><legend>結果の等級</legend><div id="grades"></div></fieldset>
+        <p class="note">等級と演出を選んで試せます。獲得ポイントは、宝箱の倍率やボーナスを含めた合計です。</p>
+        <fieldset aria-describedby="rankHint"><legend>等級</legend><div id="grades"></div></fieldset>
         <div class="fields">
           <label>獲得ポイント<input name="points" required type="text" inputmode="numeric" pattern="[0-9]{1,8}" aria-describedby="error" autocomplete="off"></label>
           <label>演出パターン<select name="route" aria-describedby="rankHint"></select></label>
         </div>
-        <label class="check seal-option"><input type="checkbox" name="drums"><span><b>三連ドラム</b>地下で3つのドラムを止める</span></label>
-        <label class="check seal-option"><input type="checkbox" name="sealed"><span><b>封印モード</b>開錠・終了まで色と得点を隠す</span></label>
+        <label class="check seal-option"><input type="checkbox" name="drums"><span><b>リール演出</b>採掘中に3つのリールが回る</span></label>
+        <label class="check seal-option"><input type="checkbox" name="sealed"><span><b>封印モード</b>宝箱の色と得点を最後まで隠す</span></label>
         <label>景品名 <span>任意</span><input type="text" name="prize" placeholder="例　限定カードセット" maxlength="60" autocomplete="off"></label>
         <div class="fields media-fields">
           <label>景品画像 <span>任意</span><span class="choose-image"><!-- @license lucide-static v1.94.0 - ISC -->
@@ -1072,7 +1187,7 @@ BGM</label>
   <circle cx="9" cy="9" r="2" />
 </svg>
 <span id="fileLabel">画像を選択</span><input type="file" id="picture" accept="image/jpeg,image/png,image/webp"></span></label>
-          <label>シード <span>採掘ルートを再現</span><span class="seedrow"><input type="text" inputmode="numeric" required name="seed" pattern="[0-9]{1,10}" aria-describedby="error" autocomplete="off"><button type="button" id="reroll" class="icon bevel" aria-label="シードを変更"><!-- @license lucide-static v1.94.0 - ISC -->
+          <label>シード <span>同じルートを再現</span><span class="seedrow"><input type="text" inputmode="numeric" required name="seed" pattern="[0-9]{1,10}" aria-describedby="error" autocomplete="off"><button type="button" id="reroll" class="icon bevel" aria-label="シードを変更"><!-- @license lucide-static v1.94.0 - ISC -->
 <svg aria-hidden="true" focusable="false"
   class="lucide lucide-dices"
   xmlns="http://www.w3.org/2000/svg"
