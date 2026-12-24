@@ -11,12 +11,12 @@
 <link rel="alternate" hreflang="ja" href="https://tomohiro1201-jpg.github.io/gold-dive/ja.html">
 <link rel="alternate" hreflang="x-default" href="https://tomohiro1201-jpg.github.io/gold-dive/">
 <meta property="og:locale:alternate" content="ja_JP">
-<meta name="description" content="Stop the reels, blast through gold veins and guide Pico to the chest 200 m underground. Try every twist in Demo Settings.">
+<meta name="description" content="Stop the reels, blast through gold veins and follow Pico to the chest 10,000 m underground. Try every twist in Demo Settings.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="GOLD DIVE">
-<meta property="og:title" content="GOLD DIVE | Treasure at 200 m">
-<meta property="og:description" content="Stop the reels, blast through gold veins and guide Pico to the chest 200 m underground. Try every twist in Demo Settings.">
+<meta property="og:title" content="GOLD DIVE | Treasure at 10,000 m">
+<meta property="og:description" content="Stop the reels, blast through gold veins and follow Pico to the chest 10,000 m underground. Try every twist in Demo Settings.">
 <meta property="og:url" content="https://tomohiro1201-jpg.github.io/gold-dive/">
 <meta property="og:image" content="https://tomohiro1201-jpg.github.io/gold-dive/gold-dive.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -24,8 +24,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GOLD DIVE. Pico discovers a rainbow chest in a blue crystal mine.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GOLD DIVE | Treasure at 200 m">
-<meta name="twitter:description" content="Stop the reels, blast through gold veins and guide Pico to the chest 200 m underground. Try every twist in Demo Settings.">
+<meta name="twitter:title" content="GOLD DIVE | Treasure at 10,000 m">
+<meta name="twitter:description" content="Stop the reels, blast through gold veins and follow Pico to the chest 10,000 m underground. Try every twist in Demo Settings.">
 <meta name="twitter:image" content="https://tomohiro1201-jpg.github.io/gold-dive/gold-dive.jpg">
 <meta name="twitter:image:alt" content="GOLD DIVE. Pico discovers a rainbow chest in a blue crystal mine.">
 <link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="preload" as="fetch" crossorigin href="assets/sound-8b63f4f66d04.bin">
 <link rel="preload" as="fetch" crossorigin href="assets/layers-5a59ab419f6e.json">
-<script id="runtime" defer src="assets/index-959e45250cc1.js"></script>
+<script id="runtime" defer src="assets/index-74e76fa6cdc3.js"></script>
 <link rel="preload" as="image" href="assets/logoSmall-b1ab918fc6a3.webp">
 <link rel="preload" as="image" href="assets/cave-73cb1b435d1f.webp">
 <link rel="preload" as="image" href="assets/ore-11fa0c413ae1.webp">
@@ -590,7 +590,7 @@ html[lang=en] #chapters button{
 #tutorialSkip i{border:solid currentColor;border-width:2px 2px 0 0;width:7px;height:7px;transform:rotate(45deg)}
 #tutorial .briefBody{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 clamp(8px,3vw,18px);touch-action:pan-y}
 #game #tutorial h2{font:400 clamp(20px,5.8vw,29px)/1.35 var(--brief-font);color:#fff5d7;text-align:center;letter-spacing:.015em;margin:3px 0 10px;text-shadow:0 2px #08101b}
-#game #tutorial h2 em{color:#ffcf51;font:italic 1.32em/1 Transit,sans-serif;padding-inline:.12em;letter-spacing:0;text-shadow:0 2px #aa500b,0 4px #281402;text-transform:none}
+#game #tutorial h2 em{color:#ffcf51;font:italic 1.32em/1 Transit,sans-serif;padding-inline:.12em;letter-spacing:0;text-shadow:0 2px #aa500b,0 4px #281402;text-transform:none;white-space:nowrap}
 #tutorial ol{list-style:none;margin:0;padding:0;border-block:1px solid #487088;background:linear-gradient(90deg,transparent,#000d1e96,transparent)}
 #tutorial li{display:grid;grid-template-columns:var(--brief-art) 1fr;align-items:center;gap:12px;padding:clamp(8px,1.65vh,17px) 0}
 #tutorial li+li{border-top:1px solid #6685a34d}
@@ -651,6 +651,9 @@ html[lang=en] #chapters button{
 }
 
 #tutorial .shortDigs{display:none}
+#tutorial h3{line-break:strict;text-wrap:balance}
+#tutorial h3 span{flex-shrink:0}
+#tutorial li p{line-break:strict;text-wrap:pretty}
 #tutorial .rankHints b{white-space:nowrap}
 @media(max-width:355px),(max-height:610px) and (max-width:464px){
   #tutorial{--brief-art:57px}
@@ -668,18 +671,22 @@ html[lang=en] #chapters button{
   #tutorial .powerOut{font-size:11px;margin-top:4px}
   #tutorial footer p{margin-top:7px}
 }
-@media(max-height:390px) and (min-width:465px) and (max-width:740px){
+@media(max-height:560px) and (min-width:465px) and (max-width:740px),
+      (max-height:350px) and (min-width:741px){
   #tutorial .briefBody{padding-inline:4px}
   #tutorial li{padding:4px 5px}
   #tutorial .rankHints{font-size:10px;gap:3px}
   #tutorial .rankHints b{padding:2px}
   #tutorial h3 span{width:16px;height:16px;font-size:12px}
   #tutorial p{font-size:11.5px;line-height:1.24}
-  #tutorial h3,:lang(en) #tutorial h3{font-size:15px}
+  #tutorial h3,:lang(en) #tutorial h3{font-size:clamp(13px,2.6vw,15px);gap:4px}
   #tutorial .briefArt{width:32px}
 }
+@media(max-height:560px) and (min-width:465px) and (max-width:520px){
+  #tutorial h3 span{display:none}
+}
 
-@media(max-width:464px) and (max-height:464px){
+@media(max-width:464px) and (max-height:510px){
   #tutorial .briefBody{scrollbar-width:auto}
   #tutorial .briefLogo{width:65px}
   #tutorial .briefArt{width:46px}
@@ -692,7 +699,7 @@ html[lang=en] #chapters button{
   #tutorial footer p{margin:0;flex:1}
 }
 
-@media(max-width:464px) and (max-height:397px){
+@media(max-width:464px) and (max-height:415px){
   #tutorial .diveBrief{position:relative}
   #tutorial .briefLogo{visibility:hidden;height:44px}
   #tutorial #tutorialLanguage{padding-inline:5px}
@@ -712,7 +719,7 @@ html[lang=en] #chapters button{
 <main id="game" data-mode="loading" aria-label="GOLD DIVE mining game">
   <div id="world" aria-hidden="true"><img id="cave" alt=""><img id="grotto" alt=""><img id="forge" alt=""><canvas hidden id="lights"></canvas></div>
   <div id="stage" inert>
-    <canvas id="scene" aria-label="Pico digs automatically toward a treasure chest 200 m underground."></canvas>
+    <canvas id="scene" aria-label="Pico digs automatically toward a treasure chest 10,000 m underground."></canvas>
     <div class="corner left">
       <!--demo-open--><button id="setup" class="small bevel" aria-label="Demo Settings"><!-- @license lucide-static v1.94.0 - ISC -->
 <svg aria-hidden="true" focusable="false"
@@ -1069,15 +1076,16 @@ Effects</label>
         </section>
         <p class="note" id="mutedNotice" hidden>Sound is off. Tap the speaker in the top right to unmute.</p>
       </div>
-      <p id="playIntro">Press PUSH to start digging. Pico has 16 digs to reach the chest 200 m down. Collect batteries to keep going.</p>
+      <p id="playIntro">Press PUSH once. Pico picks the route and digs automatically. Each layer represents 500 m. Pico starts with 16 digs for 20 rows. Batteries and Drill Rush can make up the extra 4.</p>
       <div class="table">
-        <div><i class="pickup coin"></i><span><b>Coins &amp; gems</b>Add points as you dig.</span></div>
+        <div><i class="pickup coin"></i><span><b>Coins &amp; gems</b>A + shows what you just earned. Your mining points add up at the top left.</span></div>
         <div><i class="pickup tnt"></i><span><b>Dynamite</b>Blasts nearby rocks.</span></div>
         <div><i class="pickup rocket"></i><span><b>Rocket</b>Collects ore across a whole row.</span></div>
-        <div><i class="pickup cell"></i><span><b>Battery</b>Adds digs. A power surge lets Pico drill through several layers at once.</span></div>
+        <div><i class="pickup cell"></i><span><b>Battery</b>Adds digs. During Drill Rush, Pico digs extra rows without using any power.</span></div>
       </div>
       <p><b>Out of power with one layer left?</b> Watch Pico’s lamp. If it lights up, Pico can reboot for one last dig. If it stays dark, you still keep everything you mined.</p>
-      <p><b>Stop the reels</b> in any order with the red buttons or keys 1, 2 and 3. Matching symbols power up your next dig. The reels stop on their own if you wait.</p>
+      <p><b>The reels stop automatically.</b> To stop them yourself, tap STOP in any order or press 1, 2 and 3. Matching symbols power up your next dig.</p>
+      <p><b>At 10,000 m, the chest directly below Pico opens.</b> Silver is 4th, green is 3rd, red is 2nd and gold is 1st. A gold chest can upgrade to PREMIUM. A multiplier or bonus can increase your mining points.</p>
       <p><b>Hear a bell?</b> Check the crystal under the logo. Its color hints at the chest’s rank. Some dives give no hint.</p>
       <div class="predict" role="group" aria-label="Crystal colors and chest ranks"><b>Green<span>3rd or better</span></b><b>Red<span>2nd or better</span></b><b>Gold<span>1st</span></b><b>Rainbow<span>1st PREMIUM</span></b></div>
       <p><b>Mystery Mode</b> hides the hints and chest colors. The counter shows ore until you open the chest or the dive ends. Then you’ll see your points.</p>
