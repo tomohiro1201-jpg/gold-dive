@@ -34,7 +34,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="preload" as="fetch" crossorigin href="assets/sound-01c048925e2f.bin">
 <link rel="preload" as="fetch" crossorigin href="assets/layers-bd9c86054a77.bin">
-<script id="runtime" defer src="assets/index-e52da5af9738.js"></script>
+<script id="runtime" defer src="assets/index-261ee256ec21.js"></script>
 <link rel="preload" as="image" href="assets/logoSmall-b1ab918fc6a3.webp">
 <link rel="preload" as="image" href="assets/cave-73cb1b435d1f.webp">
 <link rel="preload" as="image" href="assets/ore-11fa0c413ae1.webp">
@@ -406,6 +406,10 @@ dialog:modal{
 @media(min-height:800px){
  #statement #prizePhoto{max-height:clamp(128px,calc(100dvh - var(--safe-top) - var(--safe-bottom) - 602px),28vh)}
 }
+/* Reserve the stop panel's layout before it fades in. Hidden controls
+   cannot receive input or focus, and remain outside the accessibility tree. */
+#brakes[hidden]{display:block!important;visibility:hidden}
+#brakes[hidden] .brake span{transition:none}
 #brakes{position:absolute;inset:0;pointer-events:none;z-index:2}
 .brake{position:absolute;isolation:isolate;pointer-events:auto;display:grid;place-items:center;width:var(--size);height:var(--size);border-radius:50%;font-size:var(--size);background:var(--switch) 0 0/100% 200% no-repeat;filter:drop-shadow(0 .045em .024em #02030fd1)}
 .brake span{position:absolute;display:flex;align-items:center;justify-content:center;background:var(--switch) 0 100%/100% 200% no-repeat;inset:0;z-index:1;color:#fffcd8;text-shadow:0 .048em #931900,0 .099em #520305,0 0 .19em #7b0407;transition:transform .07s ease-out,filter .14s linear;font:400 .13em/1 Display,sans-serif;letter-spacing:-.045em;padding-bottom:.58em}
